@@ -26,7 +26,7 @@ window.LAB_AUTO = {
 
   /* ---------- Equipo de apoyo (monitores, laboratoristas) ---------- */
   apoyo: [
-    { nombre: "Jorge Nicolás Garzón Acevedo", rol: "Monitor de Servomecanismos" }
+    { nombre: "Jorge Nicolás Garzón Acevedo", rol: "Monitor Becario Asistente Docente de Servomecanismos" }
   ],
 
   /* ---------- Proyectos de curso desarrollados por estudiantes ---------- */
