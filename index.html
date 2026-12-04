@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAB AUTO · Laboratorio de Automatización de Máquinas · UNAL</title>
+  <meta name="description" content="LAB AUTO, Laboratorio de Automatización de Máquinas de la Universidad Nacional de Colombia, Sede Bogotá: control de motores, PLC y PAC, control de movimiento, comunicaciones industriales, SCADA y gemelos digitales.">
+  <meta property="og:title" content="LAB AUTO · Laboratorio de Automatización de Máquinas">
+  <meta property="og:description" content="Universidad Nacional de Colombia · Sede Bogotá · Facultad de Ingeniería">
+  <meta property="og:image" content="assets/img/laboratorio-automatizacion-maquinas-411-101.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#inicio" aria-label="LAB AUTO, inicio">
+      <span class="marca__sigla">LAB AUTO</span>
+      <span class="marca__nombre">Laboratorio de Automatización de Máquinas</span>
+    </a>
+    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" class="navegacion" aria-label="Secciones">
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#areas">Áreas</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#proyectos">Proyectos de estudiantes</a>
+      <a href="#profesores">Profesores</a>
+      <a href="#normas">Normas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Portada -->
+  <section class="portada">
+    <div class="contenedor portada__rejilla">
+      <div>
+        <p class="antetitulo">Universidad Nacional de Colombia · Sede Bogotá</p>
+        <h1>Laboratorio de Automatización de Máquinas</h1>
+        <p class="entrada">Automatización industrial de punta a punta: del tablero que arranca un motor al controlador que coordina varios servomotores, supervisado por un SCADA y validado contra su gemelo digital.</p>
+        <p class="datos-clave">Facultad de Ingeniería · Departamento de Ingeniería Mecánica y Mecatrónica · Laboratorio 411-101</p>
+        <div class="acciones">
+          <a class="boton boton--primario" href="#cursos">Ver cursos</a>
+          <a class="boton" href="https://github.com/Laboratorio-Automatizacion-UNAL">Repositorios en GitHub</a>
+        </div>
+      </div>
+      <figure class="portada__foto">
+        <img src="assets/img/laboratorio-automatizacion-maquinas-411-101.jpg" alt="Laboratorio 411-101: tableros PAC CompactLogix, tablero HMI, banco de control de motores y panel neumático SMC" width="1600" height="721">
+        <figcaption>Laboratorio 411-101: tableros PAC, tablero HMI, banco de control de motores y panel neumático.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- El laboratorio -->
+  <section id="laboratorio" class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">El laboratorio</h2>
+      <div class="dos-columnas">
+        <div class="prosa">
+          <p>LAB AUTO es el nombre corto del Laboratorio de Automatización de Máquinas. Aquí se aprende haciendo, con los mismos equipos y el mismo software que se encuentran en una planta: controladores de varias marcas, servodrives, variadores, neumática, redes industriales y herramientas de supervisión.</p>
+          <p>El trabajo cubre los niveles 0 a 3 del modelo ISA-95: el proceso físico, el control, la supervisión y la gestión de operaciones.</p>
+        </div>
+        <ol class="niveles" aria-label="Niveles ISA-95 que trabaja el laboratorio">
+          <li><span>Nivel 3</span> Gestión de operaciones: históricos, IIoT, nube</li>
+          <li><span>Nivel 2</span> Supervisión: SCADA, HMI, Node-RED, alarmas</li>
+          <li><span>Nivel 1</span> Control: PLC y PAC Allen-Bradley, Siemens, Schneider Electric</li>
+          <li><span>Nivel 0</span> Proceso: motores, servos, variadores, neumática, sensores</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas -->
+  <section id="areas" class="seccion seccion--alterna">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Áreas de trabajo</h2>
+      <div class="rejilla rejilla--3">
+        <article class="tarjeta"><h3>Tableros y control de motores</h3><p>Circuitos de mando y potencia: arranque directo, inversión de giro, estrella-triángulo, arrancador suave y variador de frecuencia.</p></article>
+        <article class="tarjeta"><h3>Neumática y electroneumática</h3><p>Diseño y montaje de circuitos en el panel SMC y su gobierno desde un PLC.</p></article>
+        <article class="tarjeta"><h3>PLC y PAC de varias marcas</h3><p>Control discreto y secuencial en los lenguajes de la IEC 61131-3 con Allen-Bradley, Siemens y Schneider Electric.</p></article>
+        <article class="tarjeta"><h3>Control de movimiento</h3><p>Ejes, servodrives y perfiles de movimiento con CompactLogix 1769-L30ERM, Kinetix 350 y Studio 5000.</p></article>
+        <article class="tarjeta"><h3>Comunicaciones industriales y SCADA</h3><p>EtherNet/IP, OPC DA, OPC UA, Modbus y MQTT; supervisión con HMI PanelView y Node-RED.</p></article>
+        <article class="tarjeta"><h3>Gemelos digitales</h3><p>Puesta en marcha virtual del programa contra un modelo de la máquina en Siemens NX MCD, Logix Emulate y Factory I/O.</p></article>
+      </div>
+      <figure class="figura-ancha">
+        <img src="assets/img/tablero-control-de-motores.jpg" alt="Banco de control de motores del laboratorio con sus componentes señalados" width="871" height="611" loading="lazy">
+        <figcaption>Banco de control de motores del laboratorio y sus componentes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Cursos -->
+  <section id="cursos" class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Cursos</h2>
+      <div class="rejilla rejilla--2">
+        <article class="tarjeta tarjeta--curso">
+          <p class="etiqueta">2017288 · Ingeniería Mecatrónica</p>
+          <h3>Servomecanismos</h3>
+          <p>Mecanismos, modelado de actuadores, control de movimiento y electrónica de potencia. Proyecto académico, proyecto industrial con gemelo digital y guías de PAC y servomecanismos.</p>
+          <a class="enlace" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos">Repositorio del curso →</a>
+        </article>
+        <article class="tarjeta tarjeta--curso">
+          <p class="etiqueta">2027339 · Libre elección</p>
+          <h3>Comunicaciones Industriales y SCADA</h3>
+          <p>PLC y control discreto, integración PLC – robot ABB – SCADA en Node-RED, comunicaciones industriales e IIoT.</p>
+          <a class="enlace" href="https://github.com/Laboratorio-Automatizacion-UNAL/Comunicaciones-Industriales-y-SCADA">Repositorio del curso →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos de estudiantes -->
+  <section id="proyectos" class="seccion seccion--alterna">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Proyectos de estudiantes</h2>
+
+      <h3 class="subtitulo" id="proyectos-de-curso">Proyectos de curso</h3>
+      <div id="lista-proyectos" class="rejilla rejilla--2"></div>
+
+      <h3 class="subtitulo" id="trabajos-de-grado">Trabajos de grado</h3>
+      <p class="nota">Trabajos de grado, tesis y pasantías desarrollados con los equipos del laboratorio.</p>
+      <div id="lista-trabajos" class="lista-trabajos"></div>
+    </div>
+  </section>
+
+  <!-- Profesores -->
+  <section id="profesores" class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Profesores asociados</h2>
+      <div id="lista-profesores" class="rejilla rejilla--3"></div>
+      <h3 class="subtitulo">Equipo de apoyo</h3>
+      <ul id="lista-apoyo" class="lista-apoyo"></ul>
+    </div>
+  </section>
+
+  <!-- Normas -->
+  <section id="normas" class="seccion seccion--alterna">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Normas del laboratorio</h2>
+      <p class="aviso">Ningún tablero se energiza y ningún actuador se mueve sin la autorización del docente o del monitor.</p>
+      <ul class="normas">
+        <li>Uso obligatorio de elementos de protección personal, según la señalización del laboratorio.</li>
+        <li>Se cablea y se modifica un tablero solo sin tensión. Antes de energizar, el montaje lo revisa el docente o el monitor.</li>
+        <li>Conoce la ubicación de los pulsadores de emergencia antes de empezar.</li>
+        <li>Antes de descargar un programa, confirma el número de PAC y la IP rotulados en el tablero asignado.</li>
+        <li>Al terminar: controladores en modo <em>Program</em>, fuera de línea, equipos desenergizados y puesto ordenado.</li>
+        <li>Reporta cualquier falla al monitor o al ingeniero laboratorista; no intentes reparar el equipo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="seccion">
+    <div class="contenedor dos-columnas">
+      <div>
+        <h2 class="titulo-seccion">Contacto</h2>
+        <p class="prosa">Laboratorio 411-101 · Facultad de Ingeniería<br>Universidad Nacional de Colombia · Sede Bogotá</p>
+      </div>
+      <dl class="contacto">
+        <dt>Coordinación</dt>
+        <dd>Prof. Víctor Hugo Grisales Palacio · <a href="mailto:vhgrisalesp@unal.edu.co">vhgrisalesp@unal.edu.co</a></dd>
+        <dt>Material y guías</dt>
+        <dd><a href="https://github.com/Laboratorio-Automatizacion-UNAL">github.com/Laboratorio-Automatizacion-UNAL</a></dd>
+        <dt>Reportar un error en una guía</dt>
+        <dd>Abre un <em>issue</em> en el repositorio del curso, indicando la guía, el paso y lo que observaste.</dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <span>LAB AUTO · Laboratorio de Automatización de Máquinas · Universidad Nacional de Colombia</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

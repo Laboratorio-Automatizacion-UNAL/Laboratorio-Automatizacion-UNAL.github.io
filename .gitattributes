@@ -1,0 +1,14 @@
+# Archivos binarios de los programas del laboratorio
+*.ACD binary
+*.acd binary
+*.prt binary
+*.jpg binary
+*.png binary
+*.pdf binary
+
+# Exportaciones de Studio 5000 en XML: texto, para poder ver diferencias
+*.L5X text
+*.L5K text
+*.md  text eol=lf
+*.csv text eol=lf
+*.py  text eol=lf
