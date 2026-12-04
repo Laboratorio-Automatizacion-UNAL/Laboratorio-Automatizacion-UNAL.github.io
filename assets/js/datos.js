@@ -19,7 +19,7 @@ window.LAB_AUTO = {
       nombre: "Eduardo Barrera Gualdrón",
       rol: "Profesor",
       cursos: ["Comunicaciones Industriales y SCADA (2027339)"],
-      correo: "",
+      correo: "ebarrerag@unal.edu.co",
       enlace: ""
     }
   ],
