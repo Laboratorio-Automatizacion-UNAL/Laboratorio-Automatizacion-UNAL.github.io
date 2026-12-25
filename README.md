@@ -18,6 +18,7 @@ assets/css/estilos.css      estilos del sitio: paleta clara, un solo color de ac
 assets/css/simulador.css    estilos del simulador
 assets/js/datos.js          DATOS EDITABLES: profesores, equipo de apoyo, proyectos de curso, trabajos de grado
 assets/js/main.js           arma las listas del inicio a partir de datos.js
+assets/js/tema.js           modo claro/oscuro y menú desplegable, compartido por el sitio y el simulador
 assets/js/teoria.js         figuras interactivas, cronogramas y renderizado de Ladder y GRAFCET en las páginas de teoría
 assets/js/esquemas.js       esquemas eléctricos de mando y potencia (SVG)
 assets/js/sim/nucleo.js     núcleo del PLC simulado: tags, Ladder, Texto Estructurado y GRAFCET
@@ -46,6 +47,14 @@ Para agregar un ejemplo al simulador se añade un objeto a `assets/js/sim/ejempl
 ## Ver la página en tu computador
 
 `index.html` se abre con doble clic. Las páginas de teoría y el simulador cargan varios scripts, así que conviene servir la carpeta, por ejemplo con `python -m http.server` dentro de ella, y abrir `http://localhost:8000`.
+
+## Modo oscuro
+
+El menú del sitio y el menú **Ver** del simulador tienen la opción de modo oscuro. La elección se guarda en el navegador y se comparte entre el sitio y el simulador (`assets/js/tema.js`). Los colores de cada tema están en las variables CSS de `estilos.css` y `simulador.css`; las figuras SVG se dibujan con los colores del modo claro y el CSS los traduce al oscuro.
+
+## Créditos
+
+Diseño y desarrollo del sitio web, de sus páginas de teoría, del simulador de PLC y de los repositorios de LAB AUTO: **Jorge Nicolás Garzón Acevedo**, estudiante de Ingeniería Mecatrónica y Monitor Becario Asistente Docente de Servomecanismos ([jngarzona@unal.edu.co](mailto:jngarzona@unal.edu.co) · [LinkedIn](https://www.linkedin.com/in/nicolas-garz%C3%B3n-acevedo/)), con la coordinación del prof. Víctor Hugo Grisales Palacio.
 
 ## Aviso legal
 

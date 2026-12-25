@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Programación de PLC · IEC 61131-3 y GRAFCET · LAB AUTO UNAL</title>
   <meta name="description" content="Programación de controladores lógicos programables: ciclo de scan, IEC 61131-3 y sus cinco lenguajes, ISA-95 e ISA-88, Ladder, Texto Estructurado, GRAFCET y SFC, con un simulador para practicar.">
+  <script src="assets/js/tema.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -15,14 +16,16 @@
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
     <a class="marca" href="index.html"><span class="marca__sigla">LAB AUTO</span><span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span></a>
-    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion"><span class="rayas" aria-hidden="true"></span>Menú<span class="flecha" aria-hidden="true">▾</span></button>
     <nav id="navegacion" class="navegacion" aria-label="Secciones">
       <a href="index.html">Inicio</a>
       <a href="teoria.html">Mecanismos y control</a>
-      <a href="plc.html" class="actual">Programación PLC</a>
+      <a href="plc.html" class="actual" aria-current="page">Programación PLC</a>
       <a href="index.html#guias">Guías</a>
       <a href="index.html#contacto">Contacto</a>
       <a href="simulador.html" class="destacado">Simulador</a>
+      <div class="menu-sep" role="separator"></div>
+      <button class="tema-boton" type="button" data-tema-alternar aria-pressed="false"><span>Modo oscuro</span><span class="interruptor" aria-hidden="true"></span></button>
     </nav>
   </div>
 </header>
@@ -97,10 +100,10 @@
   <figure class="figura" style="margin:0"><div class="lienzo">
   <svg class="esq" viewBox="0 0 360 260" width="360" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pirámide de niveles de ISA-95">
     <g stroke="#fff" stroke-width="2">
-      <polygon points="180,10 220,58 140,58" fill="#0b4a69"/><polygon points="140,58 220,58 260,106 100,106" fill="#005e88"/><polygon points="100,106 260,106 300,154 60,154" fill="#3d7fa3"/>
+      <polygon points="180,10 220,58 140,58" fill="#0b4a69"/><polygon points="140,58 220,58 260,106 100,106" fill="#005f89"/><polygon points="100,106 260,106 300,154 60,154" fill="#3d7fa3"/>
       <polygon points="60,154 300,154 330,202 30,202" fill="#7aa9c2"/><polygon points="30,202 330,202 350,250 10,250" fill="#b9d2df"/></g>
-    <g fill="#fff" font-size="11" text-anchor="middle"><text x="180" y="48">4</text><text x="180" y="88">3 · MES / MOM</text><text x="180" y="136">2 · Supervisión (SCADA, HMI)</text></g>
-    <g fill="#1f2328" font-size="11" text-anchor="middle"><text x="180" y="183">1 · Control (PLC, DCS, drives)</text><text x="180" y="231">0 · Proceso (sensores y actuadores)</text></g>
+    <g font-size="11" text-anchor="middle"><text x="180" y="48" fill="#fefefe">4</text><text x="180" y="88" fill="#fefefe">3 · MES / MOM</text><text x="180" y="136" fill="#fefefe">2 · Supervisión (SCADA, HMI)</text></g>
+    <g font-size="11" text-anchor="middle"><text x="180" y="183" fill="#10232e">1 · Control (PLC, DCS, drives)</text><text x="180" y="231" fill="#10232e">0 · Proceso (sensores y actuadores)</text></g>
     <text x="232" y="38" class="t-peq">ERP</text>
   </svg></div><figcaption>Niveles funcionales de ISA-95. El PLC y los servodrives están en el nivel 1.</figcaption></figure>
   <ul class="niveles" style="margin-top:6px">
@@ -277,7 +280,7 @@ ST   Motor</code></pre></div>
 
 <footer class="pie">
   <div class="contenedor pie__fila">
-    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small></div>
+    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small><small>Diseño y desarrollo del sitio, del simulador y de los repositorios: <a href="index.html#creditos">Jorge Nicolás Garzón Acevedo</a>.</small></div>
     <div><a href="index.html#aviso-legal">Aviso legal y licencias</a></div>
   </div>
 </footer>

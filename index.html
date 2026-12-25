@@ -8,6 +8,7 @@
   <meta property="og:title" content="LAB AUTO · Laboratorio de Automatización de Máquinas">
   <meta property="og:description" content="Universidad Nacional de Colombia · Sede Bogotá · Facultad de Ingeniería">
   <meta property="og:image" content="assets/img/laboratorio-automatizacion-maquinas-411-101.jpg">
+  <script src="assets/js/tema.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -21,14 +22,16 @@
       <span class="marca__sigla">LAB AUTO</span>
       <span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span>
     </a>
-    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion"><span class="rayas" aria-hidden="true"></span>Menú<span class="flecha" aria-hidden="true">▾</span></button>
     <nav id="navegacion" class="navegacion" aria-label="Secciones">
-      <a href="#inicio" class="actual">Inicio</a>
+      <a href="#inicio" class="actual" aria-current="page">Inicio</a>
       <a href="teoria.html">Mecanismos y control</a>
       <a href="plc.html">Programación PLC</a>
       <a href="#guias">Guías</a>
       <a href="#contacto">Contacto</a>
       <a href="simulador.html" class="destacado">Simulador</a>
+      <div class="menu-sep" role="separator"></div>
+      <button class="tema-boton" type="button" data-tema-alternar aria-pressed="false"><span>Modo oscuro</span><span class="interruptor" aria-hidden="true"></span></button>
     </nav>
   </div>
 </header>
@@ -179,6 +182,18 @@
       <div id="lista-profesores" class="rejilla rejilla--3"></div>
       <h3 class="subtitulo">Equipo de apoyo</h3>
       <ul id="lista-apoyo" class="lista-apoyo"></ul>
+
+      <h3 class="subtitulo" id="creditos">Créditos del sitio web y los repositorios</h3>
+      <div class="tarjeta creditos">
+        <div class="persona__iniciales" aria-hidden="true">JG</div>
+        <div>
+          <h3>Jorge Nicolás Garzón Acevedo</h3>
+          <p class="persona__rol">Diseño, desarrollo y contenido</p>
+          <p>Diseñó y desarrolló este sitio web, sus páginas de teoría con figuras interactivas y el simulador de PLC, y diseñó, creó y organizó los repositorios de LAB AUTO en GitHub: <a href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos">Servomecanismos</a>, <a href="https://github.com/Laboratorio-Automatizacion-UNAL/Comunicaciones-Industriales-y-SCADA">Comunicaciones Industriales y SCADA</a> y el perfil de la organización.</p>
+          <p>Estudiante de Ingeniería Mecatrónica y Monitor Becario Asistente Docente de Servomecanismos, con la coordinación del prof. Víctor Hugo Grisales Palacio.</p>
+          <p class="creditos__enlaces"><a href="mailto:jngarzona@unal.edu.co">jngarzona@unal.edu.co</a> · <a href="https://www.linkedin.com/in/nicolas-garz%C3%B3n-acevedo/">LinkedIn</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -241,7 +256,7 @@
 
 <footer class="pie">
   <div class="contenedor pie__fila">
-    <span>LAB AUTO · Laboratorio de Automatización de Máquinas · Universidad Nacional de Colombia<br><small>Los nombres de productos y marcas citados pertenecen a sus respectivos titulares.</small></span>
+    <span>LAB AUTO · Laboratorio de Automatización de Máquinas · Universidad Nacional de Colombia<br><small>Diseño y desarrollo del sitio, del simulador y de los repositorios: <a href="#creditos">Jorge Nicolás Garzón Acevedo</a>.</small><small>Los nombres de productos y marcas citados pertenecen a sus respectivos titulares.</small></span>
     <span><a href="#aviso-legal">Aviso legal y licencias</a> · <a href="#inicio">Volver arriba ↑</a></span>
   </div>
 </footer>

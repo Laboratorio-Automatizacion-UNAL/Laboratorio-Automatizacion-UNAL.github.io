@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulador de PLC · LAB AUTO · UNAL</title>
   <meta name="description" content="Simulador educativo de PLC de LAB AUTO: programa en Ladder, GRAFCET o Texto Estructurado y mira el efecto en una animación 3D del proceso.">
+  <script src="assets/js/tema.js"></script>
   <link rel="stylesheet" href="assets/css/simulador.css">
 </head>
 <body class="sim">
@@ -27,6 +28,8 @@
         <button data-acc="ver-org">Organizador del controlador</button>
         <button data-acc="ver-anim">Animación del proceso</button>
         <button data-acc="ver-inf">Panel inferior</button>
+        <div class="menu-sep" role="separator"></div>
+        <button data-acc="tema" class="menu-tema"><span data-tema-texto>Modo oscuro</span><span class="atajo">claro / oscuro</span></button>
       </div></div>
     <div class="menu-item"><button>Ayuda</button>
       <div class="menu-desp">
@@ -34,6 +37,8 @@
         <a href="plc.html#ladder">Instrucciones de Ladder</a>
         <a href="plc.html#st">Texto Estructurado</a>
         <a href="plc.html#grafcet">GRAFCET</a>
+        <div class="menu-sep" role="separator"></div>
+        <a href="index.html#creditos">Créditos: Jorge Nicolás Garzón Acevedo</a>
       </div></div>
   </nav>
 
@@ -137,7 +142,7 @@
     </div>
   </div>
 
-  <footer class="ide-estado"><span id="estModo">PROGRAM</span><span id="estEscan">Escaneo: 20 ms</span><span id="estCiclos">Ciclos: 0</span><span id="estTiempo">Tiempo: 00:00</span><span class="est-legal">Simulador educativo de LAB AUTO. No es software de Rockwell Automation ni de Siemens; los nombres de productos pertenecen a sus titulares.</span></footer>
+  <footer class="ide-estado"><span id="estModo">PROGRAM</span><span id="estEscan">Escaneo: 20 ms</span><span id="estCiclos">Ciclos: 0</span><span id="estTiempo">Tiempo: 00:00</span><span class="est-legal">Simulador educativo de LAB AUTO · diseño y desarrollo: Jorge Nicolás Garzón Acevedo. No es software de Rockwell Automation ni de Siemens; los nombres de productos pertenecen a sus titulares.</span></footer>
 </div>
 
 <noscript><p style="padding:1rem">El simulador necesita JavaScript.</p></noscript>

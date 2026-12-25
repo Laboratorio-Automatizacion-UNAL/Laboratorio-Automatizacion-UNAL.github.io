@@ -44,12 +44,14 @@
     }
     redimensionar() { const w = this.c.clientWidth || 400, h = this.c.clientHeight || 300; this.renderer.setSize(w, h, false); this.renderer.domElement.style.width = w + "px"; this.renderer.domElement.style.height = h + "px"; this.camara.aspect = w / h; this.camara.updateProjectionMatrix(); }
     montar(proc) {
-      const THREE = T(); this.proc = proc; this.escena = new THREE.Scene(); this.escena.background = new THREE.Color(0xf4f6f8);
-      this.escena.add(new THREE.HemisphereLight(0xffffff, 0xb8c0c8, 1.1));
+      const THREE = T(); this.proc = proc; this.escena = new THREE.Scene();
+      const oscuro = document.documentElement.getAttribute("data-tema") === "oscuro"; // el modo oscuro solo cambia fondo, piso y rejilla
+      this.escena.background = new THREE.Color(oscuro ? 0x161c23 : 0xf4f6f8);
+      this.escena.add(new THREE.HemisphereLight(0xffffff, oscuro ? 0x50585f : 0xb8c0c8, oscuro ? 0.95 : 1.1));
       const sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(3, 6, 4); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
       Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20 }); this.escena.add(sol);
-      const suelo = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), mat(COL.suelo, { roughness: 0.95 })); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; this.escena.add(suelo);
-      const grid = new THREE.GridHelper(16, 32, 0xc9ced4, 0xdde1e5); grid.position.y = 0.001; this.escena.add(grid);
+      const suelo = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), mat(oscuro ? 0x1c222a : COL.suelo, { roughness: 0.95 })); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; this.escena.add(suelo);
+      const grid = new THREE.GridHelper(16, 32, oscuro ? 0x46505c : 0xc9ced4, oscuro ? 0x323a45 : 0xdde1e5); grid.position.y = 0.001; this.escena.add(grid);
       this.objMesh = new Map(); this.etiquetas.innerHTML = ""; this.listaEtiquetas = []; this.dinamicos = [];
       const tipo = proc.constructor.name;
       ({ ProcBanda: () => this.escBanda(), ProcTanque: () => this.escTanque(), ProcCelda: () => this.escCelda(), ProcPaletizado: () => this.escPaletizado(), ProcDelta: () => this.escDelta(), ProcEstrellaTriangulo: () => this.escEstrella() })[tipo]();

@@ -5,13 +5,21 @@
 (function () {
   "use strict";
   const $ = (s, r) => (r || document).querySelector(s);
-  const AC = "#005e88", GR = "#9aa3ad", TX = "#1f2328", VE = "#15803d", AM = "#b45309", RO = "#b91c1c";
+  // Paleta de las figuras en lienzo: se recalcula en cada dibujo según el tema claro u oscuro
+  const PALETAS = {
+    claro: { AC: "#005e88", GR: "#9aa3ad", TX: "#1f2328", VE: "#15803d", AM: "#b45309", RO: "#b91c1c", rejilla: "#eef0f2", marco: "#c9ced3", eje: "#57606a", papel: "#fff",
+      zona: "#e8f1f6", pieza: "#cfe0ea", guia: "#f1f3f5", guia2: "#e3e6e9", leyenda: "rgba(255,255,255,.9)", arista: "#dfe3e7", estela: "rgba(0,94,136,.35)", acopl: "rgba(61,127,163,.18)", azul2: "#3d7fa3", gris2: "#5b6b78" },
+    oscuro: { AC: "#6cb6e0", GR: "#6e7781", TX: "#e6edf3", VE: "#4ade80", AM: "#f0a040", RO: "#f87171", rejilla: "#252d37", marco: "#46505c", eje: "#9da7b3", papel: "#1b222b",
+      zona: "#15303f", pieza: "#24465a", guia: "#222a34", guia2: "#2d3540", leyenda: "rgba(27,34,43,.92)", arista: "#3a4450", estela: "rgba(108,182,224,.4)", acopl: "rgba(108,182,224,.18)", azul2: "#4f9cc9", gris2: "#8b98a6" }
+  };
+  let K = PALETAS.claro, AC = K.AC, GR = K.GR, TX = K.TX, VE = K.VE, AM = K.AM, RO = K.RO;
+  function paleta() { K = PALETAS[document.documentElement.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro"]; ({ AC, GR, TX, VE, AM, RO } = K); }
 
   /* ---------- utilidades de lienzo y gráficas ---------- */
   function lienzo(c) {
     const r = window.devicePixelRatio || 1, w = c.clientWidth || c.width, h = Math.round(w * (+c.dataset.ratio || 0.5));
     if (c.width !== Math.round(w * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); c.style.height = h + "px"; }
-    const g = c.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+    paleta(); const g = c.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
     g.font = "12px Inter, system-ui, sans-serif"; g.lineJoin = "round"; g.lineCap = "round";
     return { g, w, h };
   }
@@ -32,13 +40,13 @@
     if (y1 - y0 < 1e-9) { y1 += 1; y0 -= 1; } if (o.y0 == null && o.y1 == null) { const p = (y1 - y0) * 0.08; y1 += p; if (y0 < 0) y0 -= p; }
     const lx = o.logx; const fx = x => m.l + (lx ? (Math.log10(x) - Math.log10(x0)) / (Math.log10(x1) - Math.log10(x0)) : (x - x0) / (x1 - x0)) * W;
     const fy = y => m.t + (1 - (y - y0) / (y1 - y0)) * H;
-    g.strokeStyle = "#eef0f2"; g.lineWidth = 1; g.fillStyle = "#57606a"; g.textAlign = "center";
+    g.strokeStyle = K.rejilla; g.lineWidth = 1; g.fillStyle = K.eje; g.textAlign = "center";
     const ticks = (a, b, n) => { const st = Math.pow(10, Math.floor(Math.log10((b - a) / n))); const k = [1, 2, 5, 10].find(f => (b - a) / (st * f) <= n) * st; const r = []; for (let v = Math.ceil(a / k) * k; v <= b + 1e-9; v += k) r.push(+v.toPrecision(10)); return r; };
     const tx = lx ? (() => { const r = []; for (let e = Math.ceil(Math.log10(x0)); e <= Math.log10(x1); e++) r.push(Math.pow(10, e)); return r; })() : ticks(x0, x1, 6);
     tx.forEach(v => { const X = fx(v); g.beginPath(); g.moveTo(X, m.t); g.lineTo(X, m.t + H); g.stroke(); g.fillText(lx ? (v >= 1 ? v : v.toString()) : +v.toFixed(4), X, h - m.b + 15); });
     g.textAlign = "right"; ticks(y0, y1, 5).forEach(v => { const Y = fy(v); g.beginPath(); g.moveTo(m.l, Y); g.lineTo(m.l + W, Y); g.stroke(); g.fillText(+v.toFixed(4), m.l - 6, Y + 4); });
-    g.strokeStyle = "#c9ced3"; g.strokeRect(m.l, m.t, W, H);
-    if (y0 < 0 && y1 > 0) { g.strokeStyle = "#c9ced3"; g.beginPath(); g.moveTo(m.l, fy(0)); g.lineTo(m.l + W, fy(0)); g.stroke(); }
+    g.strokeStyle = K.marco; g.strokeRect(m.l, m.t, W, H);
+    if (y0 < 0 && y1 > 0) { g.strokeStyle = K.marco; g.beginPath(); g.moveTo(m.l, fy(0)); g.lineTo(m.l + W, fy(0)); g.stroke(); }
     g.save(); g.beginPath(); g.rect(m.l, m.t, W, H); g.clip();
     (o.hlines || []).forEach(l => { g.strokeStyle = l.c || GR; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(m.l, fy(l.y)); g.lineTo(m.l + W, fy(l.y)); g.stroke(); g.setLineDash([]); });
     (o.vlines || []).forEach(l => { g.strokeStyle = l.c || GR; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(fx(l.x), m.t); g.lineTo(fx(l.x), m.t + H); g.stroke(); g.setLineDash([]); });
@@ -46,15 +54,15 @@
       s.x.forEach((x, i) => { const y = s.y[i]; if (!Number.isFinite(y)) { on = false; return; } const X = fx(x), Y = fy(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y))); if (!on) { g.moveTo(X, Y); on = true; } else if (s.escalon) { g.lineTo(X, fy(s.y[i - 1])); g.lineTo(X, Y); } else g.lineTo(X, Y); }); g.stroke(); g.setLineDash([]); });
     (o.puntos || []).forEach(p => { g.fillStyle = p.c || RO; g.beginPath(); g.arc(fx(p.x), fy(p.y), 4, 0, 7); g.fill(); });
     g.restore();
-    g.fillStyle = "#57606a"; g.textAlign = "center"; if (o.ex) g.fillText(o.ex, m.l + W / 2, h - 4);
+    g.fillStyle = K.eje; g.textAlign = "center"; if (o.ex) g.fillText(o.ex, m.l + W / 2, h - 4);
     if (o.ey) { g.save(); g.translate(12, m.t + H / 2); g.rotate(-Math.PI / 2); g.fillText(o.ey, 0, 0); g.restore(); }
     let ly = m.t + 6; g.textAlign = "left"; const leg = series.filter(s => s.nombre);
-    if (leg.length) { const lw = Math.max(...leg.map(s => g.measureText(s.nombre).width)) + 40, lx0 = m.l + W - lw; g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(lx0 - 4, m.t + 2, lw, leg.length * 16 + 6);
+    if (leg.length) { const lw = Math.max(...leg.map(s => g.measureText(s.nombre).width)) + 40, lx0 = m.l + W - lw; g.fillStyle = K.leyenda; g.fillRect(lx0 - 4, m.t + 2, lw, leg.length * 16 + 6);
       leg.forEach(s => { g.strokeStyle = s.c || AC; g.lineWidth = 2; g.setLineDash(s.dash || []); g.beginPath(); g.moveTo(lx0, ly + 4); g.lineTo(lx0 + 22, ly + 4); g.stroke(); g.setLineDash([]); g.fillStyle = TX; g.fillText(s.nombre, lx0 + 28, ly + 8); ly += 16; }); }
     return { fx, fy };
   }
   const anim = (fn) => { let vivo = true, t0 = performance.now(); const io = new IntersectionObserver(e => { vivo = e[0].isIntersecting; }); return (el) => { io.observe(el); const paso = (t) => { if (vivo) fn((t - t0) / 1000); requestAnimationFrame(paso); }; requestAnimationFrame(paso); }; };
-  const art = (g, x, y, r) => { g.fillStyle = "#fff"; g.strokeStyle = TX; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r || 4.5, 0, 7); g.fill(); g.stroke(); };
+  const art = (g, x, y, r) => { g.fillStyle = K.papel; g.strokeStyle = TX; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r || 4.5, 0, 7); g.fill(); g.stroke(); };
   const tierra = (g, x, y) => { g.strokeStyle = TX; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - 9, y + 12); g.lineTo(x, y); g.lineTo(x + 9, y + 12); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(x - 14, y + 12); g.lineTo(x + 14, y + 12); g.stroke(); for (let i = -12; i <= 12; i += 6) { g.beginPath(); g.moveTo(x + i, y + 12); g.lineTo(x + i - 5, y + 18); g.stroke(); } };
   const barra = (g, a, b, c, w) => { g.strokeStyle = c; g.lineWidth = w || 6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
 
@@ -65,10 +73,10 @@
       const { g, w, h } = lienzo(c); const l1 = val("r2-l1"), l2 = val("r2-l2"), t1 = val("r2-t1") * Math.PI / 180, t2 = val("r2-t2") * Math.PI / 180;
       const E = Math.min(w, h * 2) / (2.3 * (l1 + l2)) * 1.0, O = [w / 2, h - 30];
       const P = (x, y) => [O[0] + x * E, O[1] - y * E];
-      g.fillStyle = "#e8f1f6"; g.beginPath(); g.arc(O[0], O[1], (l1 + l2) * E, Math.PI, 0); g.fill();
-      g.fillStyle = "#fff"; g.beginPath(); g.arc(O[0], O[1], Math.abs(l1 - l2) * E, Math.PI, 0); g.fill();
+      g.fillStyle = K.zona; g.beginPath(); g.arc(O[0], O[1], (l1 + l2) * E, Math.PI, 0); g.fill();
+      g.fillStyle = K.papel; g.beginPath(); g.arc(O[0], O[1], Math.abs(l1 - l2) * E, Math.PI, 0); g.fill();
       const A = [l1 * Math.cos(t1), l1 * Math.sin(t1)], B = [A[0] + l2 * Math.cos(t1 + t2), A[1] + l2 * Math.sin(t1 + t2)];
-      barra(g, P(0, 0), P(...A), AC); barra(g, P(...A), P(...B), "#3d7fa3"); tierra(g, ...P(0, 0)); art(g, ...P(0, 0)); art(g, ...P(...A));
+      barra(g, P(0, 0), P(...A), AC); barra(g, P(...A), P(...B), K.azul2); tierra(g, ...P(0, 0)); art(g, ...P(0, 0)); art(g, ...P(...A));
       g.fillStyle = RO; g.beginPath(); g.arc(...P(...B), 5, 0, 7); g.fill();
       $("#r2-lec").innerHTML = `Efector: <b>x = ${B[0].toFixed(3)} m</b>, <b>y = ${B[1].toFixed(3)} m</b> · zona celeste: espacio de trabajo (semiplano superior)`;
     };
@@ -99,18 +107,18 @@
         let nth = th + dir * vel * dt, r = solve(nth); if (!r) { dir = -dir; nth = th; r = solve(th) || solve(th + dir * 0.01); }
         if (r) { th = nth; prevB = r.B; const Pm = [(r.A[0] + r.B[0]) / 2 + (r.B[1] - r.A[1]) * 0.35, (r.A[1] + r.B[1]) / 2 - (r.B[0] - r.A[0]) * 0.35]; traza.push(Pm); if (traza.length > 400) traza.shift();
           g.strokeStyle = AM; g.lineWidth = 1.2; g.beginPath(); traza.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
-          g.fillStyle = "rgba(61,127,163,.18)"; g.strokeStyle = "#3d7fa3"; g.lineWidth = 2; g.beginPath(); g.moveTo(...r.A); g.lineTo(...r.B); g.lineTo(...Pm); g.closePath(); g.fill(); g.stroke();
-          g.strokeStyle = "#c9ced3"; g.setLineDash([5, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(...O2); g.lineTo(...O4); g.stroke(); g.setLineDash([]);
-          barra(g, O2, r.A, AC); barra(g, r.B, O4, "#5b6b78"); tierra(g, ...O2); tierra(g, ...O4); [O2, O4, r.A, r.B].forEach(p => art(g, ...p)); g.fillStyle = AM; g.beginPath(); g.arc(...Pm, 4, 0, 7); g.fill();
+          g.fillStyle = K.acopl; g.strokeStyle = K.azul2; g.lineWidth = 2; g.beginPath(); g.moveTo(...r.A); g.lineTo(...r.B); g.lineTo(...Pm); g.closePath(); g.fill(); g.stroke();
+          g.strokeStyle = K.marco; g.setLineDash([5, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(...O2); g.lineTo(...O4); g.stroke(); g.setLineDash([]);
+          barra(g, O2, r.A, AC); barra(g, r.B, O4, K.gris2); tierra(g, ...O2); tierra(g, ...O4); [O2, O4, r.A, r.B].forEach(p => art(g, ...p)); g.fillStyle = AM; g.beginPath(); g.arc(...Pm, 4, 0, 7); g.fill();
           g.fillStyle = TX; g.fillText("a (manivela)", (O2[0] + r.A[0]) / 2 - 70, (O2[1] + r.A[1]) / 2); g.fillText("c", (O4[0] + r.B[0]) / 2 + 8, (O4[1] + r.B[1]) / 2); g.fillText("d (bancada)", (O2[0] + O4[0]) / 2 - 30, O2[1] + 30);
           const th4 = Math.atan2(O4[1] - r.B[1], r.B[0] - O4[0]) * 180 / Math.PI;
           $("#cb-lec").innerHTML = `${clasif(a, b, cc, d)} · θ₂ = <b>${((th * 180 / Math.PI) % 360 + 360).toFixed(0) % 360}°</b> · θ₄ = <b>${th4.toFixed(1)}°</b>`; }
       } else {
         const rr = val("bm-r"), l = val("bm-l"); th += vel * dt; const E = w / (2 * rr + l + 60) * 0.9, O = [40 + rr * E, h * 0.55];
         const A = [O[0] + rr * E * Math.cos(th), O[1] - rr * E * Math.sin(th)]; const x = rr * Math.cos(th) + Math.sqrt(l * l - (rr * Math.sin(th)) ** 2); const B = [O[0] + x * E, O[1]];
-        g.fillStyle = "#f1f3f5"; g.fillRect(O[0] + (l - rr) * E - 20, O[1] - 22, (2 * rr) * E + 40, 44); g.strokeStyle = "#c9ced3"; g.strokeRect(O[0] + (l - rr) * E - 20, O[1] - 22, (2 * rr) * E + 40, 44);
-        g.fillStyle = "#cfe0ea"; g.strokeStyle = TX; g.lineWidth = 1.5; g.fillRect(B[0] - 22, O[1] - 18, 44, 36); g.strokeRect(B[0] - 22, O[1] - 18, 44, 36);
-        g.strokeStyle = "#c9ced3"; g.beginPath(); g.arc(O[0], O[1], rr * E, 0, 7); g.stroke(); barra(g, O, A, AC); barra(g, A, B, "#5b6b78"); tierra(g, ...O); [O, A, B].forEach(p => art(g, ...p));
+        g.fillStyle = K.guia; g.fillRect(O[0] + (l - rr) * E - 20, O[1] - 22, (2 * rr) * E + 40, 44); g.strokeStyle = K.marco; g.strokeRect(O[0] + (l - rr) * E - 20, O[1] - 22, (2 * rr) * E + 40, 44);
+        g.fillStyle = K.pieza; g.strokeStyle = TX; g.lineWidth = 1.5; g.fillRect(B[0] - 22, O[1] - 18, 44, 36); g.strokeRect(B[0] - 22, O[1] - 18, 44, 36);
+        g.strokeStyle = K.marco; g.beginPath(); g.arc(O[0], O[1], rr * E, 0, 7); g.stroke(); barra(g, O, A, AC); barra(g, A, B, K.gris2); tierra(g, ...O); [O, A, B].forEach(p => art(g, ...p));
         const v = -rr * Math.sin(th) - (rr * rr * Math.sin(th) * Math.cos(th)) / Math.sqrt(l * l - (rr * Math.sin(th)) ** 2);
         g.fillStyle = TX; g.fillText("r", (O[0] + A[0]) / 2 - 12, (O[1] + A[1]) / 2); g.fillText("l (biela)", (A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - 10);
         $("#cb-lec").innerHTML = `Carrera = 2r = <b>${(2 * rr).toFixed(0)} mm</b> · x = <b>${x.toFixed(1)} mm</b> · ẋ/ω = <b>${v.toFixed(1)} mm/rad</b>`;
@@ -130,11 +138,11 @@
       grafica(cg, [{ x, y: s, c: AC, nombre: "s (mm)" }, { x, y: v.map(q => q / nv * h * 0.8), c: VE, dash: [6, 4], nombre: "v (escalada)" }, { x, y: a.map(q => q / na * h * 0.8), c: AM, dash: [2, 3], nombre: "a (escalada)" }], { x0: 0, x1: 360, ex: "ángulo de leva θ (°)" }); };
     bind(raiz, grafs); grafs(); window.addEventListener("resize", grafs);
     anim((t) => { const { g, w, h: H } = lienzo(cv); const hh = val("lv-h"), b1 = val("lv-b1"), b2 = val("lv-b2"), Rb = 40; const th = (t * 1.2) % (2 * Math.PI); const E = Math.min((w - 20) / (2 * (Rb + hh)), (H - 115) / (2 * (Rb + hh))), O = [w / 2, H - (Rb + hh) * E - 8];
-      g.fillStyle = "#e8f1f6"; g.strokeStyle = AC; g.lineWidth = 2; g.beginPath();
+      g.fillStyle = K.zona; g.strokeStyle = AC; g.lineWidth = 2; g.beginPath();
       for (let i = 0; i <= 360; i++) { const p = i * Math.PI / 180, r = (Rb + ley(p, hh, b1, b2).s) * E, ang = Math.PI / 2 + p - th; const X = O[0] + r * Math.cos(ang), Y = O[1] - r * Math.sin(ang); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath(); g.fill(); g.stroke();
       art(g, ...O, 5); const s = ley(th, hh, b1, b2).s, yT = O[1] - (Rb + s) * E;
-      g.fillStyle = "#cfe0ea"; g.strokeStyle = TX; g.lineWidth = 1.5; g.fillRect(O[0] - 8, yT - 90, 16, 90); g.strokeRect(O[0] - 8, yT - 90, 16, 90); g.beginPath(); g.arc(O[0], yT - 6, 6, 0, 7); g.fillStyle = "#fff"; g.fill(); g.stroke();
-      g.fillStyle = "#e3e6e9"; g.fillRect(O[0] - 26, O[1] - (Rb + hh) * E - 70, 10, 50); g.fillRect(O[0] + 16, O[1] - (Rb + hh) * E - 70, 10, 50);
+      g.fillStyle = K.pieza; g.strokeStyle = TX; g.lineWidth = 1.5; g.fillRect(O[0] - 8, yT - 90, 16, 90); g.strokeRect(O[0] - 8, yT - 90, 16, 90); g.beginPath(); g.arc(O[0], yT - 6, 6, 0, 7); g.fillStyle = K.papel; g.fill(); g.stroke();
+      g.fillStyle = K.guia2; g.fillRect(O[0] - 26, O[1] - (Rb + hh) * E - 70, 10, 50); g.fillRect(O[0] + 16, O[1] - (Rb + hh) * E - 70, 10, 50);
       g.fillStyle = TX; g.fillText(`θ = ${(th * 180 / Math.PI).toFixed(0)}°   s = ${s.toFixed(1)} mm`, 10, 18); })(cv);
   }
 
@@ -171,7 +179,7 @@
       const r = simServo((tk, e, x, st, dt) => { st.I = (st.I || 0) + e * dt; // derivada sobre la medida, filtrada
         const yf = st.yf ?? x[0]; const D = N * (x[0] - yf); st.yf = yf + D * dt; return Kp * e + Ki * st.I - Kd * D; }, 3, 2e-4, () => 1, { umax: 24 });
       const m = metricas(r.t, r.y, 1);
-      grafica(c, [{ x: r.t, y: r.y, c: AC, nombre: "posición θ(t)" }, { x: r.t, y: r.t.map(() => 1), c: GR, dash: [4, 4], nombre: "referencia" }], { x0: 0, x1: 3, ex: "tiempo (s)", ey: "θ (rad)", hlines: [{ y: 1.02, c: "#dfe3e7" }, { y: 0.98, c: "#dfe3e7" }] });
+      grafica(c, [{ x: r.t, y: r.y, c: AC, nombre: "posición θ(t)" }, { x: r.t, y: r.t.map(() => 1), c: GR, dash: [4, 4], nombre: "referencia" }], { x0: 0, x1: 3, ex: "tiempo (s)", ey: "θ (rad)", hlines: [{ y: 1.02, c: K.arista }, { y: 0.98, c: K.arista }] });
       const z = 1 / (2 * Math.sqrt(Math.max(Kp, 1e-9) * PLANTA.tau)), wn = Math.sqrt(Kp / PLANTA.tau);
       $("#pd-lec").innerHTML = `M<sub>p</sub> = <b>${fmt(m.Mp, 1, " %")}</b> · t<sub>r</sub> = <b>${fmt(m.tr, 3, " s")}</b> · t<sub>s</sub>(2 %) = <b>${fmt(m.ts, 3, " s")}</b> · e<sub>ss</sub> = <b>${fmt(m.ess, 4)}</b>` + (Ki === 0 && Kd === 0 ? ` · solo P: ζ = <b>${z.toFixed(2)}</b>, ω<sub>n</sub> = <b>${wn.toFixed(1)} rad/s</b>` : "") + ` · u saturada a ±24 V`; };
     bind(raiz, dib); window.addEventListener("resize", dib); dib();
@@ -215,7 +223,7 @@
       const r = simServo((tk, e, x) => -(k1 * x[0] + k2 * x[1]) + k1 * 1, 2, 2e-4, () => 1);
       grafica(c, [{ x: r.t, y: r.y, c: AC, nombre: "θ(t) con u = −Kx + k₁r" }, { x: r.t, y: r.u.map(v => v / Math.max(...r.u.map(Math.abs), 1)), c: AM, dash: [4, 3], w: 1.3, nombre: "u(t) normalizada" }], { x0: 0, x1: 2, ex: "tiempo (s)" });
       const { g, w, h } = lienzo(cpz); const cx = w * 0.78, cy = h / 2, E = Math.min(cx / (Math.max(wn, 12) * 1.25), h / 2 / (Math.max(wn, 12) * 1.1));
-      g.strokeStyle = "#c9ced3"; g.beginPath(); g.moveTo(8, cy); g.lineTo(w - 8, cy); g.moveTo(cx, 6); g.lineTo(cx, h - 6); g.stroke(); g.fillStyle = "#57606a"; g.fillText("Re", w - 24, cy - 6); g.fillText("Im", cx + 6, 14);
+      g.strokeStyle = K.marco; g.beginPath(); g.moveTo(8, cy); g.lineTo(w - 8, cy); g.moveTo(cx, 6); g.lineTo(cx, h - 6); g.stroke(); g.fillStyle = K.eje; g.fillText("Re", w - 24, cy - 6); g.fillText("Im", cx + 6, 14);
       const pol = z < 1 ? [[-z * wn, wn * Math.sqrt(1 - z * z)], [-z * wn, -wn * Math.sqrt(1 - z * z)]] : [[-z * wn + wn * Math.sqrt(z * z - 1), 0], [-z * wn - wn * Math.sqrt(z * z - 1), 0]];
       const lazoAb = [[0, 0], [-1 / tau, 0]]; g.strokeStyle = GR; g.lineWidth = 2; lazoAb.forEach(p => { const X = cx + p[0] * E, Y = cy - p[1] * E; g.beginPath(); g.moveTo(X - 5, Y - 5); g.lineTo(X + 5, Y + 5); g.moveTo(X + 5, Y - 5); g.lineTo(X - 5, Y + 5); g.stroke(); });
       g.strokeStyle = AC; g.lineWidth = 2.4; pol.forEach(p => { const X = cx + p[0] * E, Y = cy - p[1] * E; g.beginPath(); g.moveTo(X - 6, Y - 6); g.lineTo(X + 6, Y + 6); g.moveTo(X + 6, Y - 6); g.lineTo(X - 6, Y + 6); g.stroke(); });
@@ -253,9 +261,9 @@
       t += dt; X.forEach((p, i) => { const tr = traz[i]; const u = tr[tr.length - 1]; if (Math.hypot(p[0] - u[0], p[1] - u[1]) > 0.004) tr.push(p.slice()); if (tr.length > 300) tr.shift(); });
       const { g, w, h } = lienzo(c); const S = Math.min(w, h) * 0.42, P = (p) => [w / 2 + p[0] * S, h / 2 - p[1] * S];
       const cm = X.reduce((a, p) => [a[0] + p[0] / N, a[1] + p[1] / N], [0, 0]);
-      g.strokeStyle = "#dfe3e7"; g.lineWidth = 1; E.forEach(([i, j]) => { g.beginPath(); g.moveTo(...P(X[i])); g.lineTo(...P(X[j])); g.stroke(); });
-      traz.forEach(tr => { g.strokeStyle = "rgba(0,94,136,.35)"; g.beginPath(); tr.forEach((p, k) => k ? g.lineTo(...P(p)) : g.moveTo(...P(p))); g.stroke(); });
-      X.forEach((p, i) => { g.fillStyle = i === 0 && grafo === "estrella" ? AM : AC; g.beginPath(); g.arc(...P(p), 6, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "bold 9px Inter, sans-serif"; g.textAlign = "center"; g.fillText(i + 1, P(p)[0], P(p)[1] + 3); });
+      g.strokeStyle = K.arista; g.lineWidth = 1; E.forEach(([i, j]) => { g.beginPath(); g.moveTo(...P(X[i])); g.lineTo(...P(X[j])); g.stroke(); });
+      traz.forEach(tr => { g.strokeStyle = K.estela; g.beginPath(); tr.forEach((p, k) => k ? g.lineTo(...P(p)) : g.moveTo(...P(p))); g.stroke(); });
+      X.forEach((p, i) => { g.fillStyle = i === 0 && grafo === "estrella" ? AM : AC; g.beginPath(); g.arc(...P(p), 6, 0, 7); g.fill(); g.fillStyle = K.papel; g.font = "bold 9px Inter, sans-serif"; g.textAlign = "center"; g.fillText(i + 1, P(p)[0], P(p)[1] + 3); });
       g.strokeStyle = RO; g.lineWidth = 1.5; const C = P(cm); g.beginPath(); g.moveTo(C[0] - 7, C[1]); g.lineTo(C[0] + 7, C[1]); g.moveTo(C[0], C[1] - 7); g.lineTo(C[0], C[1] + 7); g.stroke();
       const disp = Math.max(...X.map(p => Math.hypot(p[0] - cm[0], p[1] - cm[1]))); const l2 = lambda2(E);
       $("#cs-lec").innerHTML = `Grafo <b>${grafo}</b> (N = ${N}) · λ₂(L) = <b>${l2.toFixed(3)}</b> · constante de tiempo ≈ 1/(k·λ₂) = <b>${(1 / (kg * l2)).toFixed(2)} s</b> · dispersión = <b>${disp.toFixed(3)}</b> · t = ${t.toFixed(1)} s · + rojo: promedio (invariante)`; })(c);
@@ -277,9 +285,9 @@
   function cronograma() {
     const x0 = 70, k = 46, alto = 22, filas = [["IN", [[1, 5], [8, 9]]], ["TON .Q", [[3, 5]]], ["TOF .Q", [[1, 7], [8, 11]]], ["TP .Q", [[1, 3], [8, 10]]]];
     let s = "";
-    for (let t = 0; t <= 12; t++) s += `<line x1="${x0 + t * k}" y1="12" x2="${x0 + t * k}" y2="206" stroke="#eef0f2"/><text x="${x0 + t * k}" y="222" text-anchor="middle" class="t-peq">${t}</text>`;
+    for (let t = 0; t <= 12; t++) s += `<line x1="${x0 + t * k}" y1="12" x2="${x0 + t * k}" y2="206" stroke=K.rejilla/><text x="${x0 + t * k}" y="222" text-anchor="middle" class="t-peq">${t}</text>`;
     filas.forEach(([n, tramos], f) => { const y = 20 + f * 48; s += `<text x="0" y="${y + 16}" class="t-mono">${n}</text>`; let d = `M${x0} ${y + alto}`; tramos.forEach(([a, b]) => { d += ` H${x0 + a * k} V${y} H${x0 + b * k} V${y + alto}`; }); d += ` H${x0 + 12 * k}`;
-      s += `<path d="${d}" fill="none" stroke="${f ? AC : TX}" stroke-width="2"/>`; });
+      s += `<path d="${d}" fill="none" stroke="${f ? "#005e88" : "#1f2328"}" stroke-width="2"/>`; });
     s += `<text x="${x0 + 3 * k + 4}" y="80" class="t-peq">PT = 2 s</text><text x="${x0 + 8.2 * k}" y="80" class="t-peq">pulso corto: TON no llega</text><text x="${x0 + 6 * k}" y="238" text-anchor="middle" class="t-peq">tiempo (s)</text>`;
     return `<svg class="esq" viewBox="0 0 ${x0 + 12 * k + 10} 244" width="${x0 + 12 * k + 10}" height="244" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cronograma de temporizadores">${s}</svg>`;
   }
@@ -289,7 +297,6 @@
     const links = [...document.querySelectorAll(".indice a")]; const mapa = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("visto")); const a = mapa.get(e.target.id); if (a) a.classList.add("visto"); } }), { rootMargin: "-20% 0px -70% 0px" });
     mapa.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-    const boton = document.querySelector(".menu-boton"), nav = document.getElementById("navegacion"); if (boton) boton.addEventListener("click", () => { const ab = nav.classList.toggle("abierta"); boton.setAttribute("aria-expanded", ab); });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

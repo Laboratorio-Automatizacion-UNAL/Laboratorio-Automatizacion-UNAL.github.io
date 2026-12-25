@@ -307,6 +307,7 @@
       const a = b.dataset.acc;
       if (a === "exportar") exportar();
       if (a === "restaurar" && confirm(`¿Restaurar el programa original en ${NOMBRE_L[E.L]}? Se pierden tus cambios en este lenguaje.`)) { borrar(E.ej.id, E.L); E.buf[E.L] = original(E.ej, E.L); E.editando = -1; descargar(true); dibujarEditor(); }
+      if (a === "tema" && window.LABTEMA) LABTEMA.alternar();
       if (a === "ver-org") plegarOrg(!$("#org").hidden); if (a === "ver-anim") verAnim(!E.animVisible); if (a === "ver-inf") $("#inf").classList.toggle("plegado");
     });
     $("#importar").onchange = e => { if (e.target.files[0]) importar(e.target.files[0]); e.target.value = ""; };
@@ -315,6 +316,7 @@
     try { if (window.THREE && document.createElement("canvas").getContext("webgl")) E.escena = new Escena($("#animVista")); } catch (e) { E.escena = null; }
     if (!E.escena) $("#animVista").insertAdjacentHTML("beforeend", `<p class="sin-3d">Tu navegador no tiene WebGL: la animación 3D no está disponible, pero el monitor de tags y el panel de E/S siguen funcionando.</p>`);
     if (matchMedia("(max-width: 900px)").matches) plegarOrg(true);
+    document.addEventListener("labauto-tema", () => { if (E.escena && E.proc) E.escena.montar(E.proc); dibujarEditor(); });
     const h = new URLSearchParams(location.hash.slice(1)); cargarEjemplo(h.get("ej") || "banda", ["LD", "ST", "SFC"].includes(h.get("l")) ? h.get("l") : "LD");
     requestAnimationFrame(cuadro);
   }

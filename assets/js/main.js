@@ -87,14 +87,4 @@
     cajaApoyo.appendChild(li);
   });
 
-  // Menú en pantallas pequeñas
-  var boton = document.querySelector(".menu-boton");
-  var nav = document.getElementById("navegacion");
-  boton.addEventListener("click", function () {
-    var abierto = nav.classList.toggle("abierta");
-    boton.setAttribute("aria-expanded", abierto ? "true" : "false");
-  });
-  nav.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") { nav.classList.remove("abierta"); boton.setAttribute("aria-expanded", "false"); }
-  });
 })();

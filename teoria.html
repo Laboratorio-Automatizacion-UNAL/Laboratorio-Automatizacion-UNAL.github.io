@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mecanismos, motores y servomecanismos · LAB AUTO UNAL</title>
   <meta name="description" content="Teoría con figuras interactivas: mecanismos de cadena abierta y cerrada, levas, mando de motores monofásicos y trifásicos, servomotores y control de servomecanismos en tiempo, frecuencia, tiempo discreto y espacio de estados.">
+  <script src="assets/js/tema.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -15,14 +16,16 @@
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
     <a class="marca" href="index.html"><span class="marca__sigla">LAB AUTO</span><span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span></a>
-    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion"><span class="rayas" aria-hidden="true"></span>Menú<span class="flecha" aria-hidden="true">▾</span></button>
     <nav id="navegacion" class="navegacion" aria-label="Secciones">
       <a href="index.html">Inicio</a>
-      <a href="teoria.html" class="actual">Mecanismos y control</a>
+      <a href="teoria.html" class="actual" aria-current="page">Mecanismos y control</a>
       <a href="plc.html">Programación PLC</a>
       <a href="index.html#guias">Guías</a>
       <a href="index.html#contacto">Contacto</a>
       <a href="simulador.html" class="destacado">Simulador</a>
+      <div class="menu-sep" role="separator"></div>
+      <button class="tema-boton" type="button" data-tema-alternar aria-pressed="false"><span>Modo oscuro</span><span class="interruptor" aria-hidden="true"></span></button>
     </nav>
   </div>
 </header>
@@ -396,7 +399,7 @@ $$u_{ff}(t) = \frac{\tau_m\,\ddot\theta^*(t) + \dot\theta^*(t)}{K_m}.$$
 
 <footer class="pie">
   <div class="contenedor pie__fila">
-    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small></div>
+    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small><small>Diseño y desarrollo del sitio, del simulador y de los repositorios: <a href="index.html#creditos">Jorge Nicolás Garzón Acevedo</a>.</small></div>
     <div><a href="index.html#aviso-legal">Aviso legal y licencias</a></div>
   </div>
 </footer>
