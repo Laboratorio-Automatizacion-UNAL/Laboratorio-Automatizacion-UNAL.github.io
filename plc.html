@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programación de PLC · IEC 61131-3 y GRAFCET · LAB AUTO UNAL</title>
+  <meta name="description" content="Programación de controladores lógicos programables: ciclo de scan, IEC 61131-3 y sus cinco lenguajes, ISA-95 e ISA-88, Ladder, Texto Estructurado, GRAFCET y SFC, con un simulador para practicar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="index.html"><span class="marca__sigla">LAB AUTO</span><span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span></a>
+    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" class="navegacion" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="teoria.html">Mecanismos y control</a>
+      <a href="plc.html" class="actual">Programación PLC</a>
+      <a href="index.html#guias">Guías</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="simulador.html" class="destacado">Simulador</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-cab">
+  <div class="contenedor">
+    <p class="antetitulo">Aprende · Teoría y práctica</p>
+    <h1>Programación de PLC</h1>
+    <p>Qué hace un controlador lógico programable, cómo lo ordena la norma IEC 61131-3, dónde encaja en la pirámide de ISA-95 y cómo se programa en Ladder, Texto Estructurado y GRAFCET. Al final está el simulador para practicar con procesos animados.</p>
+  </div>
+</div>
+
+<div class="contenedor doc">
+  <nav class="indice" aria-label="Contenido de la página">
+    <b>Contenido</b>
+    <ol>
+      <li><a href="#plc">1. El PLC y el ciclo de scan</a></li>
+      <li><a href="#iec">2. La norma IEC 61131</a>
+        <ol><li><a href="#modelo-sw">Modelo de software</a></li><li><a href="#datos">Variables y tipos</a></li><li><a href="#ediciones">Ediciones</a></li></ol></li>
+      <li><a href="#isa">3. ISA-95 e ISA-88</a></li>
+      <li><a href="#lenguajes">4. Los cinco lenguajes</a></li>
+      <li><a href="#ladder">5. Ladder</a>
+        <ol><li><a href="#ld-bits">Bits y enclavamientos</a></li><li><a href="#ld-tiempos">Temporizadores y contadores</a></li><li><a href="#ld-datos">Comparación y datos</a></li><li><a href="#ld-buenas">Buenas prácticas</a></li></ol></li>
+      <li><a href="#st">6. Texto Estructurado</a></li>
+      <li><a href="#grafcet">7. GRAFCET y SFC</a>
+        <ol><li><a href="#gr-elementos">Elementos</a></li><li><a href="#gr-reglas">Reglas de evolución</a></li><li><a href="#gr-estructuras">Estructuras</a></li><li><a href="#gr-sfc">GRAFCET y SFC</a></li><li><a href="#gr-ladder">Traducción a Ladder</a></li></ol></li>
+      <li><a href="#practica">8. Práctica: simulador</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc-cuerpo">
+
+<h2 id="plc">1. El PLC y el ciclo de scan</h2>
+<p>Un <strong>controlador lógico programable</strong> (PLC, o PAC cuando además integra control de movimiento, redes y procesos en una misma plataforma) es un computador industrial hecho para leer sensores, ejecutar una lógica de control y mandar actuadores de forma repetitiva y confiable, en ambientes con ruido eléctrico, vibración y temperatura. Se compone de una fuente, una CPU con memoria de programa y de datos, módulos de entradas y salidas (digitales, analógicas, de alta velocidad) y puertos de comunicación con otros controladores, variadores, servodrives, pantallas HMI y el sistema SCADA.</p>
+<p>La CPU trabaja en un ciclo que se repite, el <strong>scan</strong>:</p>
+<figure class="figura"><div class="lienzo">
+<svg class="esq" viewBox="0 0 640 230" width="640" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de scan del PLC">
+  <defs><marker id="fp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e88"/></marker></defs>
+  <g fill="#fff" stroke="#1f2328" stroke-width="1.5"><rect x="20" y="20" width="170" height="56" rx="6"/><rect x="235" y="20" width="170" height="56" rx="6"/><rect x="450" y="20" width="170" height="56" rx="6"/><rect x="235" y="150" width="170" height="56" rx="6"/></g>
+  <g fill="none" stroke="#005e88" stroke-width="2"><line x1="190" y1="48" x2="231" y2="48" marker-end="url(#fp)"/><line x1="405" y1="48" x2="446" y2="48" marker-end="url(#fp)"/><polyline points="535,76 535,178 409,178" marker-end="url(#fp)"/><polyline points="235,178 105,178 105,80" marker-end="url(#fp)"/></g>
+  <text x="105" y="44" text-anchor="middle">1. Leer entradas</text><text x="105" y="62" text-anchor="middle" class="t-peq">imagen de entradas</text>
+  <text x="320" y="44" text-anchor="middle">2. Ejecutar programa</text><text x="320" y="62" text-anchor="middle" class="t-peq">rungs de arriba abajo</text>
+  <text x="535" y="44" text-anchor="middle">3. Escribir salidas</text><text x="535" y="62" text-anchor="middle" class="t-peq">imagen de salidas</text>
+  <text x="320" y="174" text-anchor="middle">4. Comunicación</text><text x="320" y="192" text-anchor="middle" class="t-peq">y diagnóstico</text>
+  <text x="320" y="108" text-anchor="middle" class="t-peq">tiempo de scan: de unos pocos a decenas de ms,</text><text x="320" y="124" text-anchor="middle" class="t-peq">vigilado por un watchdog</text>
+</svg></div><figcaption>Ciclo de scan clásico. En los controladores Logix las E/S se actualizan de forma asíncrona por la red, pero la idea de una imagen estable durante la ejecución se conserva usando copias locales.</figcaption></figure>
+<p>De este ciclo salen tres consecuencias prácticas. Una señal que dura menos que un scan puede no verse; para eso existen entradas rápidas, contadores de alta velocidad e interrupciones. El orden del programa importa, porque un rung usa el valor que dejó el anterior en el mismo scan. Y el tiempo de respuesta del sistema es, en el peor caso, cercano a dos scans más los retardos de los módulos. Los controladores modernos organizan el programa en <strong>tareas</strong>: una continua, periódicas (cada \(T\) ms, con prioridad) y de evento, lo que permite que el control rápido no espere a la lógica lenta.</p>
+
+<h2 id="iec">2. La norma IEC 61131</h2>
+<p>La IEC 61131 es la familia de normas internacionales para controladores programables. Sus partes cubren la información general (parte 1), los requisitos de los equipos y sus ensayos (2), los <strong>lenguajes de programación</strong> (3), la guía para el usuario (4), las comunicaciones (5), la seguridad funcional (6), el control con lógica difusa (7), la guía de implementación de los lenguajes (8), la interfaz punto a punto de sensores y actuadores conocida como IO-Link (9) y el formato XML de intercambio de programas desarrollado con PLCopen (10). Los fabricantes la siguen con distintos grados de conformidad y con extensiones propias.</p>
+
+<h3 id="modelo-sw">Modelo de software de la IEC 61131-3</h3>
+<p>La parte 3 define cómo se organiza un programa, independientemente del fabricante:</p>
+<ul>
+  <li><strong>Configuración:</strong> el sistema completo de un controlador.</li>
+  <li><strong>Recurso:</strong> una unidad de procesamiento (por ejemplo, una CPU) dentro de la configuración.</li>
+  <li><strong>Tarea:</strong> decide cuándo y con qué prioridad se ejecuta algo (cíclica, periódica o por evento).</li>
+  <li><strong>Unidades de organización de programa (POU):</strong> los <em>programas</em>; los <em>bloques de función</em> (FB), que tienen memoria propia y se usan creando instancias (un temporizador es una instancia del FB <code>TON</code>); y las <em>funciones</em>, sin memoria, que siempre devuelven lo mismo ante las mismas entradas (<code>ADD</code>, <code>SQRT</code>, <code>LIMIT</code>).</li>
+</ul>
+<p>En Studio 5000 los nombres cambian pero la estructura es la misma: el controlador corresponde a la configuración, las <em>tasks</em> contienen <em>programs</em>, los programas contienen <em>routines</em> escritas en cualquiera de los lenguajes, y las instancias de bloques son <em>tags</em> de tipo estructura (<code>TIMER</code>, <code>COUNTER</code>). La guía 4 de Servomecanismos muestra esta organización en el software del laboratorio.</p>
+
+<h3 id="datos">Variables y tipos de datos</h3>
+<p>Las variables se declaran con su clase: <code>VAR</code> (local), <code>VAR_INPUT</code>, <code>VAR_OUTPUT</code>, <code>VAR_IN_OUT</code>, <code>VAR_GLOBAL</code>, <code>VAR_EXTERNAL</code>, <code>VAR_TEMP</code>, entre otras. Los tipos elementales incluyen <code>BOOL</code>, enteros (<code>SINT</code>, <code>INT</code>, <code>DINT</code>, <code>LINT</code> y sus versiones sin signo), reales (<code>REAL</code>, <code>LREAL</code>), tiempo (<code>TIME</code>, con literales como <code>T#2s500ms</code>), fecha y hora, cadenas y cadenas de bits (<code>BYTE</code>, <code>WORD</code>, <code>DWORD</code>). Con ellos se derivan arreglos, estructuras, enumeraciones y subrangos. La norma también fija bloques estándar: temporizadores <code>TON</code>, <code>TOF</code>, <code>TP</code>; contadores <code>CTU</code>, <code>CTD</code>, <code>CTUD</code>; detectores de flanco <code>R_TRIG</code>, <code>F_TRIG</code>; y biestables <code>SR</code> y <code>RS</code>.</p>
+
+<h3 id="ediciones">Ediciones</h3>
+<p>La primera edición es de 1993 y la segunda de 2003. La tercera (2013) añadió programación orientada a objetos (clases, métodos, interfaces), nuevos tipos de datos y declaró obsoleto el lenguaje de lista de instrucciones (IL). La cuarta edición se publicó en 2025 y, según los resúmenes de cambios publicados, termina de retirar IL del estándar. En la industria IL sigue apareciendo en programas antiguos, por eso aquí se muestra solo como referencia.</p>
+
+<h2 id="isa">3. ISA-95 e ISA-88: dónde vive el PLC</h2>
+<p>Es común leer que ISA-95 define los lenguajes del PLC, pero no es así: los lenguajes los define la IEC 61131-3. La <strong>ISA-95</strong> (adoptada internacionalmente como IEC 62264) es el estándar de integración entre la empresa y el control. Ordena las funciones en niveles y define los modelos de información que se intercambian entre ellos:</p>
+<div class="dos-columnas" style="gap:28px">
+  <figure class="figura" style="margin:0"><div class="lienzo">
+  <svg class="esq" viewBox="0 0 360 260" width="360" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pirámide de niveles de ISA-95">
+    <g stroke="#fff" stroke-width="2">
+      <polygon points="180,10 220,58 140,58" fill="#0b4a69"/><polygon points="140,58 220,58 260,106 100,106" fill="#005e88"/><polygon points="100,106 260,106 300,154 60,154" fill="#3d7fa3"/>
+      <polygon points="60,154 300,154 330,202 30,202" fill="#7aa9c2"/><polygon points="30,202 330,202 350,250 10,250" fill="#b9d2df"/></g>
+    <g fill="#fff" font-size="11" text-anchor="middle"><text x="180" y="48">4</text><text x="180" y="88">3 · MES / MOM</text><text x="180" y="136">2 · Supervisión (SCADA, HMI)</text></g>
+    <g fill="#1f2328" font-size="11" text-anchor="middle"><text x="180" y="183">1 · Control (PLC, DCS, drives)</text><text x="180" y="231">0 · Proceso (sensores y actuadores)</text></g>
+    <text x="232" y="38" class="t-peq">ERP</text>
+  </svg></div><figcaption>Niveles funcionales de ISA-95. El PLC y los servodrives están en el nivel 1.</figcaption></figure>
+  <ul class="niveles" style="margin-top:6px">
+    <li><span>Nivel 4</span>Planeación del negocio y logística (ERP): días a meses.</li>
+    <li><span>Nivel 3</span>Gestión de operaciones de manufactura (MES/MOM): órdenes, trazabilidad, calidad; turnos a minutos.</li>
+    <li><span>Nivel 2</span>Supervisión y control del proceso: SCADA, HMI, historiadores; minutos a segundos.</li>
+    <li><span>Nivel 1</span>Sensado y manipulación del proceso: PLC, DCS, variadores; segundos a milisegundos.</li>
+    <li><span>Nivel 0</span>El proceso físico.</li>
+  </ul>
+</div>
+<p>La <strong>ISA-88</strong> (IEC 61512), pensada para procesos por lotes, sí afecta directamente cómo se escribe el programa. Propone un <em>modelo físico</em> (empresa, sitio, área, celda de proceso, unidad, módulo de equipo, módulo de control), un <em>modelo procedimental</em> (procedimiento, procedimiento de unidad, operación, fase) y un <em>modelo de estados</em> para cada fase (en reposo, en ejecución, completado, detenido, abortado, en pausa…). De ella deriva <strong>PackML</strong> (ISA-TR88.00.02), la máquina de estados estándar para máquinas de empaque, muy útil como esqueleto de cualquier secuencia. En el curso, el nivel 2 se trabaja en Comunicaciones Industriales y SCADA y el nivel 1 en Servomecanismos.</p>
+
+<h2 id="lenguajes">4. Los cinco lenguajes de la IEC 61131-3</h2>
+<p>La norma reconoce tres lenguajes gráficos y dos textuales. En rigor, el SFC se define como un elemento para <em>estructurar</em> el programa en etapas y transiciones, cuyas acciones y condiciones se escriben en los demás lenguajes; en la práctica se cuenta como el quinto lenguaje. Abajo, el mismo problema en cada uno: un motor con marcha, paro NC, falla y autorretención.</p>
+<div class="lenguajes">
+  <div class="tarjeta"><p class="etiqueta">Gráfico · LD</p><h3>Diagrama de contactos (Ladder)</h3><p>Heredero de los esquemas de relés: contactos en serie (AND) y en paralelo (OR) que energizan bobinas. El más usado en Norteamérica y en mantenimiento.</p>
+    <div class="lienzo" data-ladder="[XIC(Marcha),XIC(Motor)]XIC(Paro)XIO(Falla)OTE(Motor);"></div></div>
+  <div class="tarjeta"><p class="etiqueta">Gráfico · FBD</p><h3>Diagrama de bloques de funciones</h3><p>Bloques conectados por cables de señal, como un diagrama de flujo de datos. Natural para control continuo, regulación y lógica combinacional.</p>
+    <div class="lienzo"><svg class="esq" viewBox="0 0 330 120" width="330" height="120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de bloques de funciones">
+      <g fill="#fff" stroke="#1f2328" stroke-width="1.5"><rect x="80" y="14" width="56" height="50"/><rect x="196" y="20" width="56" height="84"/><circle cx="191" cy="86" r="4"/></g>
+      <g stroke="#1f2328" stroke-width="1.5" fill="none"><line x1="50" y1="28" x2="80" y2="28"/><line x1="50" y1="52" x2="80" y2="52"/><polyline points="136,39 168,39 168,34 196,34"/><line x1="40" y1="62" x2="40" y2="62"/><polyline points="50,92 150,92 150,60 196,60"/><line x1="50" y1="108" x2="160" y2="108"/><polyline points="160,108 172,108 172,86 187,86"/><line x1="252" y1="62" x2="292" y2="62"/></g>
+      <text x="108" y="44" text-anchor="middle">≥1</text><text x="224" y="66" text-anchor="middle">&amp;</text>
+      <g class="t-mono"><text x="0" y="32">Marcha</text><text x="4" y="56">Motor</text><text x="10" y="96">Paro</text><text x="4" y="112">Falla</text><text x="296" y="66">Motor</text></g>
+    </svg></div></div>
+  <div class="tarjeta"><p class="etiqueta">Gráfico · SFC</p><h3>Diagrama funcional secuencial</h3><p>Etapas y transiciones, derivado del GRAFCET. Organiza secuencias y procesos por pasos; cada etapa activa ejecuta sus acciones.</p>
+    <div class="lienzo" data-grafcet='{"pasos":[{"id":"E0","inicial":true,"acciones":[]},{"id":"E1","acciones":["N Motor"]}],"transiciones":[{"de":["E0"],"a":["E1"],"cond":"Marcha AND Paro AND NOT Falla"},{"de":["E1"],"a":["E0"],"cond":"NOT Paro OR Falla"}]}'></div></div>
+  <div class="tarjeta"><p class="etiqueta">Textual · ST</p><h3>Texto Estructurado</h3><p>Lenguaje de alto nivel parecido a Pascal: asignaciones, condicionales, bucles, funciones. Ideal para cálculos, manejo de datos y máquinas de estado.</p>
+<pre><code>Motor := (Marcha OR Motor)
+         AND Paro AND NOT Falla;</code></pre>
+    <p class="etiqueta" style="margin-top:16px !important">Textual · IL (retirado)</p><p>Lista de instrucciones, cercana al ensamblador, con un acumulador. Solo para leer programas antiguos.</p>
+<pre><code>LD   Marcha
+OR   Motor
+AND  Paro
+ANDN Falla
+ST   Motor</code></pre></div>
+</div>
+<p>Los cuatro programas ejecutables de arriba se comprobaron en el núcleo del simulador y se comportan igual. Elegir lenguaje es una decisión de legibilidad y de mantenimiento: Ladder para enclavamientos y lógica discreta que el personal de planta debe seguir en línea, ST para cálculos y datos, FBD para regulación y SFC o GRAFCET para estructurar secuencias. Un mismo proyecto suele combinarlos.</p>
+
+<h2 id="ladder">5. Ladder</h2>
+<p>Un programa Ladder es una lista de <em>rungs</em> (escalones) entre dos rieles de potencia. Cada rung evalúa de izquierda a derecha una condición hecha de contactos y, si hay continuidad lógica, activa las instrucciones de salida del extremo derecho. El controlador ejecuta los rungs de arriba abajo en cada scan. El simulador usa la misma notación de texto neutro de los controladores Logix, en la que <code>[ , ]</code> indica ramas en paralelo.</p>
+
+<h3 id="ld-bits">Bits y enclavamientos</h3>
+<table>
+  <thead><tr><th>Instrucción</th><th>Nombre</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>XIC(b)</code></td><td>Examinar si cerrado</td><td>Deja pasar la continuidad si el bit vale 1. Contacto «normalmente abierto».</td></tr>
+    <tr><td><code>XIO(b)</code></td><td>Examinar si abierto</td><td>Deja pasar si el bit vale 0. Contacto «normalmente cerrado».</td></tr>
+    <tr><td><code>OTE(b)</code></td><td>Energizar salida</td><td>Escribe en el bit el resultado del rung (1 o 0) en cada scan.</td></tr>
+    <tr><td><code>OTL(b)</code> / <code>OTU(b)</code></td><td>Enclavar / desenclavar</td><td>Ponen el bit en 1 o en 0 solo cuando el rung es verdadero; si el rung es falso no lo tocan.</td></tr>
+    <tr><td><code>ONS(m)</code></td><td>Un solo disparo</td><td>Deja pasar la continuidad un solo scan en el flanco de subida; usa un bit de memoria <code>m</code>.</td></tr>
+  </tbody>
+</table>
+<p>Para memorizar un estado hay dos estilos: la <strong>autorretención</strong> con <code>OTE</code>, como en los ejemplos de arriba, que se cae sola si se pierde la alimentación o el controlador pasa a PROGRAM; y el par <code>OTL</code>/<code>OTU</code>, que conserva el valor. El primero es preferible para salidas que mueven máquinas; el segundo, para memorias de estado como las etapas de una secuencia.</p>
+
+<h3 id="ld-tiempos">Temporizadores y contadores</h3>
+<p>En los controladores Logix un temporizador es un tag de tipo <code>TIMER</code> con preselección <code>.PRE</code> y acumulado <code>.ACC</code> en milisegundos y bits de estado <code>.EN</code> (habilitado), <code>.TT</code> (temporizando) y <code>.DN</code> (terminado). <code>TON</code> retarda la conexión, <code>TOF</code> retarda la desconexión y <code>RTO</code> acumula tiempo aunque el rung se haga falso, hasta que un <code>RES</code> lo borra. Los temporizadores IEC equivalentes son bloques con entradas <code>IN</code>, <code>PT</code> y salidas <code>Q</code>, <code>ET</code>; el simulador acepta ambas notaciones sobre el mismo tag.</p>
+<figure class="figura"><div class="lienzo" data-cronograma></div><figcaption>Comportamiento de TON, TOF y TP (pulso) con el mismo tiempo preseleccionado.</figcaption></figure>
+<p>Los contadores <code>CTU</code> y <code>CTD</code> suman o restan uno en cada flanco de subida del rung; <code>.DN</code> se activa cuando el acumulado alcanza la preselección, y <code>RES</code> lo pone a cero. Por ejemplo, el ejemplo 1 del simulador cuenta cajas y las retira cada cierto número:</p>
+<figure class="figura"><div class="lienzo" data-ejemplo-ld="banda"></div><figcaption>Programa Ladder del ejemplo 1: banda transportadora con sensores, contador y retiro de cajas.</figcaption></figure>
+
+<h3 id="ld-datos">Comparación, movimiento y aritmética</h3>
+<p>Las instrucciones de comparación se comportan como contactos: <code>EQU</code>, <code>NEQ</code>, <code>GRT</code>, <code>GEQ</code>, <code>LES</code>, <code>LEQ</code> y <code>LIM</code> (dentro de un rango). Las de datos son salidas: <code>MOV</code> copia un valor, y <code>ADD</code>, <code>SUB</code>, <code>MUL</code> y <code>DIV</code> calculan. Con un entero de paso, <code>EQU</code> y <code>MOV</code> bastan para escribir secuencias completas, como se ve en la traducción de GRAFCET más abajo y en la guía 6 de la etiquetadora.</p>
+
+<h3 id="ld-buenas">Buenas prácticas</h3>
+<ul>
+  <li>Una sola instrucción <code>OTE</code> por bit: si dos rungs escriben el mismo bit, gana el último y el primero parece no funcionar.</li>
+  <li>Separar la lógica en secciones: entradas y condiciones, secuencia, salidas y alarmas. Las salidas físicas se escriben en un solo lugar.</li>
+  <li>Comentar cada rung y nombrar los tags por función (<code>S2_Salida</code>, <code>KM_Linea</code>), no por dirección física.</li>
+  <li>Cablear paros y protecciones como NC y programarlos con <code>XIC</code>; la seguridad de las personas se resuelve con relés o controladores de seguridad, no solo con el programa.</li>
+  <li>Enclavar movimientos opuestos (avance y retroceso, estrella y triángulo) tanto en el programa como en el hardware.</li>
+</ul>
+
+<h2 id="st">6. Texto Estructurado</h2>
+<p>El ST es el lenguaje textual de la norma. Su sintaxis cubre asignación (<code>:=</code>), expresiones con precedencia (paréntesis, <code>NOT</code>, potencia, multiplicación y división, suma y resta, comparación, <code>AND</code>, <code>XOR</code>, <code>OR</code>), <code>IF … ELSIF … ELSE … END_IF</code>, <code>CASE … OF … END_CASE</code>, bucles <code>FOR</code>, <code>WHILE</code> y <code>REPEAT</code>, y llamadas a funciones y a instancias de bloques. Dos ideas lo diferencian de la programación en un PC:</p>
+<ul>
+  <li>El programa se ejecuta completo en cada scan. No se «espera» a un sensor con un bucle: se guarda el estado en una variable y se revisa en el siguiente scan. Un bucle que tarda demasiado dispara el watchdog.</li>
+  <li>Los temporizadores y contadores son instancias de bloques que deben llamarse en cada scan para que avancen.</li>
+</ul>
+<p>La forma más clara de escribir una secuencia en ST es una máquina de estados con <code>CASE</code>. Este es el programa del ejemplo 2 del simulador (llenado y mezcla de un tanque):</p>
+<pre><code data-ejemplo-st="tanque"></code></pre>
+<p>El simulador admite declaraciones <code>VAR … END_VAR</code> con los bloques <code>TON</code>, <code>TOF</code>, <code>TP</code>, <code>CTU</code>, <code>CTD</code>, <code>R_TRIG</code> y <code>F_TRIG</code>, las sentencias <code>IF</code>, <code>CASE</code> y <code>FOR</code>, y funciones como <code>ABS</code>, <code>MIN</code>, <code>MAX</code>, <code>LIMIT</code> y <code>SEL</code>.</p>
+
+<h2 id="grafcet">7. GRAFCET y SFC</h2>
+<p>El <strong>GRAFCET</strong> (<em>Graphe Fonctionnel de Commande Étape-Transition</em>) nació en Francia en los años setenta y está normalizado en la <strong>IEC 60848</strong>. Es un lenguaje de <em>especificación</em>: describe el comportamiento secuencial de un automatismo sin depender del controlador, por eso es la herramienta preferida para diseñar y documentar secuencias antes de programarlas. La IEC 61131-3 adoptó una versión de él como SFC, y en la práctica el diseño en GRAFCET se implementa en SFC, en Ladder o en ST.</p>
+
+<h3 id="gr-elementos">Elementos</h3>
+<ul>
+  <li><strong>Etapa:</strong> un cuadro numerado que representa una situación estable del sistema. Puede estar activa o inactiva; la <em>etapa inicial</em>, con doble cuadro, está activa al arrancar. Cada etapa tiene una variable booleana \(X_i\) y un tiempo de actividad.</li>
+  <li><strong>Transición:</strong> una barra entre etapas con una <em>receptividad</em>, la condición lógica que permite avanzar.</li>
+  <li><strong>Arcos orientados:</strong> unen etapas y transiciones alternadamente; por convención el sentido es de arriba abajo.</li>
+  <li><strong>Acciones:</strong> rectángulos a la derecha de la etapa. Pueden ser <em>continuas</em> (la salida vale 1 mientras la etapa está activa), <em>condicionales</em> (además, si se cumple una condición), <em>temporizadas</em>, o <em>memorizadas</em> (asignación al activar o desactivar la etapa, o en un evento), que en el simulador se escriben con los calificadores <code>N</code>, <code>S</code>, <code>R</code> y <code>P</code>.</li>
+</ul>
+
+<h3 id="gr-reglas">Reglas de evolución</h3>
+<ol>
+  <li><strong>Situación inicial:</strong> al iniciar, solo están activas las etapas iniciales.</li>
+  <li><strong>Franqueo de una transición:</strong> una transición está <em>validada</em> cuando todas sus etapas anteriores están activas; se <em>franquea</em> cuando está validada y su receptividad es verdadera.</li>
+  <li><strong>Evolución de las etapas:</strong> franquear una transición activa todas las etapas siguientes y desactiva todas las anteriores, al mismo tiempo.</li>
+  <li><strong>Franqueos simultáneos:</strong> todas las transiciones franqueables se franquean a la vez.</li>
+  <li><strong>Activación y desactivación simultáneas:</strong> si una etapa debe activarse y desactivarse a la vez, queda activa.</li>
+</ol>
+
+<h3 id="gr-estructuras">Estructuras</h3>
+<figure class="figura"><div class="lienzo">
+<svg class="esq" viewBox="0 0 730 270" width="730" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estructuras de GRAFCET: secuencia, selección y simultaneidad">
+  <g fill="#fff" stroke="#1f2328" stroke-width="1.6">
+    <rect x="60" y="20" width="34" height="34"/><rect x="64" y="24" width="26" height="26"/><rect x="60" y="100" width="34" height="34"/><rect x="60" y="180" width="34" height="34"/>
+    <rect x="320" y="20" width="34" height="34"/><rect x="260" y="120" width="34" height="34"/><rect x="380" y="120" width="34" height="34"/><rect x="320" y="216" width="34" height="34"/>
+    <rect x="580" y="20" width="34" height="34"/><rect x="520" y="120" width="34" height="34"/><rect x="640" y="120" width="34" height="34"/><rect x="580" y="216" width="34" height="34"/>
+  </g>
+  <g stroke="#1f2328" stroke-width="1.6" fill="none">
+    <line x1="77" y1="54" x2="77" y2="100"/><line x1="77" y1="134" x2="77" y2="180"/><line x1="65" y1="77" x2="89" y2="77" stroke-width="3"/><line x1="65" y1="157" x2="89" y2="157" stroke-width="3"/>
+    <line x1="337" y1="54" x2="337" y2="76"/><line x1="277" y1="76" x2="397" y2="76"/><line x1="277" y1="76" x2="277" y2="120"/><line x1="397" y1="76" x2="397" y2="120"/>
+    <line x1="265" y1="98" x2="289" y2="98" stroke-width="3"/><line x1="385" y1="98" x2="409" y2="98" stroke-width="3"/>
+    <line x1="277" y1="154" x2="277" y2="196"/><line x1="397" y1="154" x2="397" y2="196"/><line x1="265" y1="176" x2="289" y2="176" stroke-width="3"/><line x1="385" y1="176" x2="409" y2="176" stroke-width="3"/>
+    <line x1="277" y1="196" x2="397" y2="196"/><line x1="337" y1="196" x2="337" y2="216"/>
+    <line x1="597" y1="54" x2="597" y2="84"/><line x1="585" y1="70" x2="609" y2="70" stroke-width="3"/><line x1="530" y1="84" x2="664" y2="84"/><line x1="530" y1="89" x2="664" y2="89"/>
+    <line x1="537" y1="89" x2="537" y2="120"/><line x1="657" y1="89" x2="657" y2="120"/><line x1="537" y1="154" x2="537" y2="186"/><line x1="657" y1="154" x2="657" y2="186"/>
+    <line x1="530" y1="186" x2="664" y2="186"/><line x1="530" y1="191" x2="664" y2="191"/><line x1="597" y1="191" x2="597" y2="216"/><line x1="585" y1="204" x2="609" y2="204" stroke-width="3"/>
+  </g>
+  <g text-anchor="middle"><text x="77" y="42">0</text><text x="77" y="122">1</text><text x="77" y="202">2</text><text x="337" y="42">0</text><text x="277" y="142">1</text><text x="397" y="142">2</text><text x="337" y="238">3</text><text x="597" y="42">0</text><text x="537" y="142">1</text><text x="657" y="142">2</text><text x="597" y="238">3</text></g>
+  <g class="t-mono"><text x="96" y="81">a</text><text x="96" y="161">b</text><text x="232" y="102">a·¬b</text><text x="414" y="102">b</text><text x="248" y="180">c</text><text x="414" y="180">d</text><text x="614" y="74">a</text><text x="614" y="208">c·d</text></g>
+  <g class="t-peq" text-anchor="middle"><text x="77" y="262">Secuencia lineal</text><text x="337" y="266">Selección (OR): una sola rama</text><text x="597" y="266">Simultaneidad (AND): todas las ramas</text></g>
+</svg></div><figcaption>En la selección las receptividades de las ramas deben ser excluyentes (aquí <code>a·¬b</code> y <code>b</code>). En la simultaneidad, la doble línea abre y cierra ramas que evolucionan en paralelo y se sincronizan al final.</figcaption></figure>
+<p>A estas estructuras se suman los <em>saltos</em> y los <em>bucles</em> (volver a una etapa anterior), las macroetapas y los GRAFCET parciales con forzado, que permiten jerarquizar un automatismo grande: un GRAFCET de seguridad que fuerza a los de producción, uno de modos de marcha y uno por cada subconjunto de la máquina. Este es el GRAFCET del ejemplo 2 del simulador:</p>
+<figure class="figura"><div class="lienzo" data-ejemplo-sfc="tanque"></div><figcaption>Llenado y mezcla de un tanque en GRAFCET, tal como lo dibuja el editor del simulador.</figcaption></figure>
+
+<h3 id="gr-sfc">GRAFCET y SFC</h3>
+<p>El SFC de la IEC 61131-3 toma de GRAFCET las etapas, transiciones, divergencias y convergencias, pero es un lenguaje de <em>implementación</em>: sus acciones se asocian mediante bloques de acción con calificadores (<code>N</code> no memorizada, <code>S</code> y <code>R</code> memorizar y borrar, <code>P</code> pulso, <code>L</code> limitada en el tiempo, <code>D</code> retardada, y combinaciones como <code>SD</code>, <code>DS</code>, <code>SL</code>, además de <code>P1</code> y <code>P0</code> para los flancos de activación y desactivación) y se ejecutan dentro del ciclo de scan. Hay diferencias de semántica: en SFC, por ejemplo, las transiciones de una divergencia de selección se evalúan con prioridad (normalmente de izquierda a derecha) en vez de exigir que sean excluyentes. La IEC 60848 dedica un anexo a esta relación. Por eso se diseña en GRAFCET y se revisa la traducción con cuidado.</p>
+
+<h3 id="gr-ladder">Traducción de GRAFCET a Ladder</h3>
+<p>Muchos controladores, o muchas plantas, piden el programa en Ladder. La traducción sistemática asocia una memoria a cada etapa. Para un cilindro que avanza al pulsar marcha y retrocede al llegar al final de carrera:</p>
+<div class="rejilla rejilla--2" style="align-items:start">
+  <figure class="figura" style="margin:0"><div class="lienzo" data-grafcet='{"pasos":[{"id":"E0","inicial":true,"acciones":[]},{"id":"E1","acciones":["N Y_Avance"]},{"id":"E2","acciones":["N Y_Retroceso"]}],"transiciones":[{"de":["E0"],"a":["E1"],"cond":"Marcha"},{"de":["E1"],"a":["E2"],"cond":"FC_Adelante"},{"de":["E2"],"a":["E0"],"cond":"FC_Atras"}]}'></div><figcaption>Especificación en GRAFCET.</figcaption></figure>
+  <div>
+    <p><strong>Método 1: un bit por etapa.</strong> Cada transición enclava la etapa siguiente y desenclava la anterior; las acciones se escriben después, una vez por salida. Un primer rung activa la etapa inicial en el arranque.</p>
+    <p><strong>Método 2: un entero de paso.</strong> La variable <code>Paso</code> vale el número de la etapa activa; las transiciones son <code>EQU</code> más la receptividad y un <code>MOV</code> del nuevo paso. Es la técnica de la guía 6 para la etiquetadora y la que corresponde a un <code>CASE</code> en ST.</p>
+  </div>
+</div>
+<div class="rejilla rejilla--2">
+  <figure class="figura"><div class="lienzo" data-ladder="XIO(Init)[OTL(E0),OTL(Init)];|XIC(E0)XIC(Marcha)[OTL(E1),OTU(E0)];|XIC(E1)XIC(FC_Adelante)[OTL(E2),OTU(E1)];|XIC(E2)XIC(FC_Atras)[OTL(E0),OTU(E2)];|XIC(E1)OTE(Y_Avance);|XIC(E2)OTE(Y_Retroceso);"></div><figcaption>Método 1: bits de etapa con OTL y OTU.</figcaption></figure>
+  <figure class="figura"><div class="lienzo" data-ladder="XIO(Init)[MOV(0,Paso),OTL(Init)];|EQU(Paso,0)XIC(Marcha)MOV(1,Paso);|EQU(Paso,1)XIC(FC_Adelante)MOV(2,Paso);|EQU(Paso,2)XIC(FC_Atras)MOV(0,Paso);|EQU(Paso,1)OTE(Y_Avance);|EQU(Paso,2)OTE(Y_Retroceso);"></div><figcaption>Método 2: entero de paso con EQU y MOV.</figcaption></figure>
+</div>
+<div class="caja-nota"><p><strong>Ojo con el orden de los rungs.</strong> Como el Ladder se ejecuta de arriba abajo, si dos receptividades consecutivas son verdaderas a la vez la secuencia puede avanzar dos etapas en un mismo scan, algo que la regla 4 del GRAFCET no permite. Cuando importa, primero se evalúan todas las transiciones en bits auxiliares y después se actualizan las etapas. Los dos programas de arriba se verificaron en el simulador junto con el GRAFCET y su versión en ST.</p></div>
+
+<h2 id="practica">8. Práctica: el simulador de PLC</h2>
+<p>El <a href="simulador.html">simulador</a> es una herramienta educativa del laboratorio que corre en el navegador, sin instalar nada. Su interfaz se inspira en los entornos de programación de controladores: un organizador plegable a la izquierda, el editor en el centro, la animación del proceso y el panel de operador a la derecha, y el monitor de tags abajo. Cada ejemplo se puede programar en Ladder, GRAFCET/SFC o Texto Estructurado; el programa se descarga al controlador simulado, se pasa a RUN y se observa el proceso responder. No reemplaza el software ni los equipos reales del laboratorio, pero permite practicar la lógica antes de llegar a ellos.</p>
+<figure class="figura"><div class="lienzo" style="padding:0"><img src="assets/img/simulador-celda.jpg" alt="Simulador de PLC con el ejemplo de la celda robótica en ejecución" loading="lazy"></div><figcaption>El simulador en RUN con el ejemplo 3: dos robots de seis ejes y dos bandas cruzadas separadas 20 cm en altura.</figcaption></figure>
+<div class="ejemplos-sim">
+  <a href="simulador.html#ej=banda&amp;l=LD"><b>1 · Banda transportadora con sensores</b><span>Arranque y paro, fotoceldas, contador y objetos que aparecen y desaparecen.</span><small>Básico · Abrir en Ladder</small></a>
+  <a href="simulador.html#ej=tanque&amp;l=SFC"><b>2 · Llenado y mezcla de un tanque</b><span>Lotes con nivel bajo y alto, mezcla temporizada y vaciado.</span><small>Básico · Abrir en GRAFCET</small></a>
+  <a href="simulador.html#ej=celda&amp;l=LD"><b>3 · Celda robótica con bandas cruzadas</b><span>Dos robots de seis ejes clasifican por color con zona compartida enclavada.</span><small>Intermedio · Abrir en Ladder</small></a>
+  <a href="simulador.html#ej=paletizado&amp;l=ST"><b>4 · Paletizado con pórtico XYZ</b><span>Estibas de 2 × 2 × 2 cajas y cambio automático de estiba.</span><small>Intermedio · Abrir en Texto Estructurado</small></a>
+  <a href="simulador.html#ej=delta&amp;l=SFC"><b>5 · Robot delta entre dos bandas</b><span>Pick and place que llena bandejas de cuatro productos.</span><small>Intermedio · Abrir en GRAFCET</small></a>
+  <a href="simulador.html#ej=estrella&amp;l=LD"><b>6 · Arranque estrella-triángulo</b><span>Contactores con retardos reales, corriente y velocidad del motor.</span><small>Básico · Abrir en Ladder</small></a>
+</div>
+<p style="margin-top:20px">Cada ejemplo trae una descripción y retos para modificar el programa. Los cambios se guardan en tu navegador y se pueden exportar a un archivo de texto desde el menú Archivo.</p>
+
+<h2 id="referencias">Referencias</h2>
+<ol class="referencias">
+  <li>IEC 61131-3:2025, <em>Programmable controllers – Part 3: Programming languages</em>, 4.ª ed.</li>
+  <li>IEC 60848:2013, <em>GRAFCET specification language for sequential function charts</em>, 3.ª ed.</li>
+  <li>ANSI/ISA-95 e IEC 62264, <em>Enterprise-control system integration</em>.</li>
+  <li>ANSI/ISA-88 e IEC 61512, <em>Batch control</em>; ISA-TR88.00.02 (PackML).</li>
+  <li>K.-H. John y M. Tiegelkamp, <em>IEC 61131-3: Programming Industrial Automation Systems</em>, Springer.</li>
+  <li>W. Bolton, <em>Programmable Logic Controllers</em>, Newnes.</li>
+  <li>E. Mandado Pérez et al., <em>Autómatas programables y sistemas de automatización</em>, Marcombo.</li>
+  <li>PLCopen, documentación técnica sobre IEC 61131-3 y el formato XML de intercambio: <a href="https://plcopen.org">plcopen.org</a>.</li>
+  <li>Rockwell Automation, <em>Logix 5000 Controllers General Instructions Reference Manual</em> (publicación 1756-RM003), para la notación de instrucciones Ladder usada en el laboratorio.</li>
+</ol>
+<p class="nota" style="margin-top:24px">Studio 5000, Logix y CompactLogix son marcas de Rockwell Automation; se mencionan solo para identificar el software y los equipos del laboratorio. El simulador de LAB AUTO es un desarrollo propio con fines educativos y no está afiliado a ningún fabricante.</p>
+  </article>
+</div>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small></div>
+    <div><a href="index.html#aviso-legal">Aviso legal y licencias</a></div>
+  </div>
+</footer>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/js/sim/nucleo.js"></script>
+<script src="assets/js/sim/vistas.js"></script>
+<script src="assets/js/sim/ejemplos.js"></script>
+<script src="assets/js/teoria.js"></script>
+</body>
+</html>

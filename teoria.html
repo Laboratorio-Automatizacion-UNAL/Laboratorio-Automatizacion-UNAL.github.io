@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mecanismos, motores y servomecanismos · LAB AUTO UNAL</title>
+  <meta name="description" content="Teoría con figuras interactivas: mecanismos de cadena abierta y cerrada, levas, mando de motores monofásicos y trifásicos, servomotores y control de servomecanismos en tiempo, frecuencia, tiempo discreto y espacio de estados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="index.html"><span class="marca__sigla">LAB AUTO</span><span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span></a>
+    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" class="navegacion" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="teoria.html" class="actual">Mecanismos y control</a>
+      <a href="plc.html">Programación PLC</a>
+      <a href="index.html#guias">Guías</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="simulador.html" class="destacado">Simulador</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-cab">
+  <div class="contenedor">
+    <p class="antetitulo">Aprende · Teoría</p>
+    <h1>Mecanismos, motores y servomecanismos</h1>
+    <p>De la cinemática del mecanismo al lazo de control: cómo se mueve una máquina, qué motor la impulsa, cómo se arranca ese motor y cómo un servoaccionamiento logra que la carga llegue a donde debe, cuando debe. Las figuras con borde azul son interactivas y se calculan en tu navegador.</p>
+  </div>
+</div>
+
+<div class="contenedor doc">
+  <nav class="indice" aria-label="Contenido de la página">
+    <b>Contenido</b>
+    <ol>
+      <li><a href="#mecanismos">1. Mecanismos</a>
+        <ol><li><a href="#movilidad">Eslabones y movilidad</a></li><li><a href="#abiertas">Cadenas abiertas</a></li><li><a href="#cerradas">Cadenas cerradas</a></li><li><a href="#levas">Levas</a></li><li><a href="#transmisiones">Transmisiones e inercia</a></li></ol></li>
+      <li><a href="#motores">2. Motores y su mando</a>
+        <ol><li><a href="#induccion">Motor de inducción</a></li><li><a href="#elementos">Elementos del mando</a></li><li><a href="#directo">Arranque directo</a></li><li><a href="#inversion">Inversión de giro</a></li><li><a href="#estrella">Estrella-triángulo</a></li><li><a href="#variador">Arrancador suave y variador</a></li><li><a href="#monofasico">Motor monofásico</a></li></ol></li>
+      <li><a href="#servomotores">3. Servomotores</a>
+        <ol><li><a href="#componentes">Componentes</a></li><li><a href="#cascada">Lazos en cascada</a></li><li><a href="#modelo">Modelo del motor</a></li><li><a href="#hardware">Equipos del laboratorio</a></li></ol></li>
+      <li><a href="#control">4. Control de servomecanismos</a>
+        <ol><li><a href="#tiempo">Dominio del tiempo</a></li><li><a href="#frecuencia">Dominio de la frecuencia</a></li><li><a href="#discreto">Tiempo discreto</a></li><li><a href="#estados">Espacio de estados</a></li><li><a href="#feedforward">Prealimentación</a></li><li><a href="#tendencias">Tendencias</a></li><li><a href="#consenso">Para los curiosos: consenso</a></li></ol></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc-cuerpo">
+
+<!-- ======================= 1. MECANISMOS ======================= -->
+<h2 id="mecanismos">1. Mecanismos</h2>
+<p>Un <strong>mecanismo</strong> es un conjunto de cuerpos rígidos (<em>eslabones</em>) unidos por <em>pares cinemáticos</em> que transforma un movimiento de entrada, casi siempre la rotación de un motor, en el movimiento que necesita la tarea: avanzar una caja, subir un cabezal o seguir un perfil. Antes de controlar un eje hay que saber qué relación existe entre el ángulo del motor y la posición de la carga, porque esa relación define la velocidad, la aceleración y la inercia que el servo debe vencer.</p>
+
+<h3 id="movilidad">Eslabones, pares y grados de libertad</h3>
+<p>Los pares se clasifican por los grados de libertad que permiten: los <em>pares inferiores</em> (revoluta R, prismático P, helicoidal, cilíndrico, esférico, plano) tienen contacto de superficie y los <em>pares superiores</em> (leva-seguidor, engranajes) tienen contacto en una línea o un punto. La <strong>movilidad</strong> \(M\) es el número de entradas independientes necesarias para definir la posición de todo el mecanismo. En el plano se estima con el criterio de Grübler-Kutzbach:</p>
+$$M = 3(n-1) - 2j_1 - j_2$$
+<p>donde \(n\) es el número de eslabones contando la bancada, \(j_1\) los pares de un grado de libertad y \(j_2\) los de dos. En el espacio la expresión equivalente es \(M = 6(n-1) - 5j_1 - 4j_2 - 3j_3 - 2j_4 - j_5\). Por ejemplo, el mecanismo de cuatro barras tiene \(n=4\) y \(j_1=4\), así que \(M=1\): un motor basta para moverlo. Un robot serie de seis revolutas, como el IRB 140 del laboratorio de robótica, tiene \(n=7\), \(j_1=6\) y \(M=6\).</p>
+<div class="caja-nota"><p>El criterio cuenta eslabones y pares, pero no mira la geometría. Hay mecanismos con dimensiones especiales que se mueven aunque la fórmula dé \(M\le 0\), y cadenas con redundancias que la fórmula no detecta. Úsalo como primera verificación, no como prueba.</p></div>
+
+<h3 id="abiertas">Cadenas cinemáticas abiertas</h3>
+<p>En una cadena <strong>abierta</strong> (serie) cada eslabón se une solo al anterior y al siguiente, y el último queda libre: es la estructura de los brazos robóticos y de los ejes cartesianos. Cada par aporta un grado de libertad, el espacio de trabajo es amplio y la cinemática directa se obtiene encadenando transformaciones. Para un brazo plano de dos revolutas con eslabones \(l_1\) y \(l_2\):</p>
+$$x = l_1\cos\theta_1 + l_2\cos(\theta_1+\theta_2), \qquad y = l_1\sin\theta_1 + l_2\sin(\theta_1+\theta_2)$$
+<p>La cinemática inversa, ir de \((x,y)\) a los ángulos, tiene en general dos soluciones (codo arriba y codo abajo) y ninguna fuera del anillo \(|l_1-l_2| \le r \le l_1+l_2\). El precio de la cadena abierta es la rigidez: los errores y las flexiones de cada eslabón se suman en el extremo.</p>
+<div class="interactivo" id="i-2r">
+  <h4>Interactivo · Brazo plano 2R</h4>
+  <canvas data-ratio="0.45" aria-label="Brazo de dos eslabones"></canvas>
+  <div class="controles">
+    <label>θ₁ <input type="range" id="r2-t1" min="0" max="180" value="50" data-u="°"><output for="r2-t1"></output></label>
+    <label>θ₂ <input type="range" id="r2-t2" min="-160" max="160" value="60" data-u="°"><output for="r2-t2"></output></label>
+    <label>l₁ <input type="range" id="r2-l1" min="0.2" max="0.6" step="0.01" value="0.36" data-dec="2" data-u=" m"><output for="r2-l1"></output></label>
+    <label>l₂ <input type="range" id="r2-l2" min="0.1" max="0.6" step="0.01" value="0.42" data-dec="2" data-u=" m"><output for="r2-l2"></output></label>
+  </div>
+  <p class="lectura" id="r2-lec"></p>
+</div>
+
+<h3 id="cerradas">Cadenas cinemáticas cerradas</h3>
+<p>En una cadena <strong>cerrada</strong> los eslabones forman uno o varios lazos y la posición de cada uno depende de la de los demás. Son más rígidas y precisas, convierten rotación en oscilación o traslación con un solo motor y aparecen en prensas, bombas, limpiaparabrisas, dobladoras y en los robots paralelos (delta). La ecuación de lazo del <strong>mecanismo de cuatro barras</strong> con manivela \(a\), acoplador \(b\), balancín \(c\) y bancada \(d\) es:</p>
+$$a\,e^{j\theta_2} + b\,e^{j\theta_3} - c\,e^{j\theta_4} - d = 0$$
+<p>Que la manivela dé vueltas completas o no lo decide la <strong>condición de Grashof</strong>: si \(s\) es el eslabón más corto, \(l\) el más largo y \(p,q\) los otros dos,</p>
+$$s + l \le p + q \;\Rightarrow\; \text{al menos un eslabón gira }360^\circ \text{ respecto a los demás}.$$
+<p>Si se cumple y el más corto es la manivela, el mecanismo es manivela-balancín; si el más corto es la bancada, doble manivela; si es el acoplador, doble balancín. Si no se cumple, ningún eslabón da la vuelta y el mecanismo oscila entre posiciones límite. En el diseño también se vigila el <em>ángulo de transmisión</em> entre acoplador y balancín: lejos del rango de unos 40° a 140°, la fuerza útil cae y el mecanismo se traba.</p>
+<p>El <strong>mecanismo biela-manivela</strong> es un cuatro barras cuyo balancín tiene longitud infinita: el pistón se traslada. Con manivela \(r\) y biela \(l\):</p>
+$$x(\theta) = r\cos\theta + \sqrt{l^2 - r^2\sin^2\theta}, \qquad \text{carrera} = 2r.$$
+<div class="interactivo" id="i-4b">
+  <h4>Interactivo · Cuatro barras y biela-manivela</h4>
+  <div class="controles"><button class="activo" data-modo="4b">Cuatro barras</button><button data-modo="bm">Biela-manivela</button>
+    <label>ω <input type="range" id="cb-w" min="0" max="4" step="0.1" value="1.2" data-dec="1" data-u=" rad/s"><output for="cb-w"></output></label></div>
+  <canvas data-ratio="0.5" aria-label="Animación del mecanismo"></canvas>
+  <div class="controles solo4b">
+    <label>a <input type="range" id="cb-a" min="20" max="120" value="40"><output for="cb-a"></output></label>
+    <label>b <input type="range" id="cb-b" min="40" max="200" value="120"><output for="cb-b"></output></label>
+    <label>c <input type="range" id="cb-c" min="40" max="200" value="90"><output for="cb-c"></output></label>
+    <label>d <input type="range" id="cb-d" min="40" max="200" value="110"><output for="cb-d"></output></label>
+  </div>
+  <div class="controles solobm" style="display:none">
+    <label>r <input type="range" id="bm-r" min="10" max="60" value="30" data-u=" mm"><output for="bm-r"></output></label>
+    <label>l <input type="range" id="bm-l" min="70" max="200" value="110" data-u=" mm"><output for="bm-l"></output></label>
+  </div>
+  <p class="lectura" id="cb-lec"></p>
+  <p class="lectura">La curva naranja es la trayectoria de un punto del acoplador: así se diseñan mecanismos que trazan una forma con un solo motor. Prueba a = 120 para ver un mecanismo no Grashof.</p>
+</div>
+
+<h3 id="levas">Levas</h3>
+<p>Una <strong>leva</strong> es un par superior que impone al seguidor un desplazamiento \(s(\theta)\) definido por su perfil. Se clasifican por la forma de la leva (de disco, de tambor o cilíndrica, lineal), por el tipo de seguidor (de rodillo, de cara plana, de punta) y por su movimiento (traslación u oscilación). Lo que se diseña no es el perfil sino la <em>ley de movimiento</em>: tramos de subida, detención y retorno con velocidad \(v=ds/d\theta\), aceleración \(a=d^2s/d\theta^2\) y sobreaceleración (<em>jerk</em>) acotadas. Una ley de velocidad constante produce aceleraciones infinitas en los extremos; la armónica deja saltos de aceleración; la <strong>cicloidal</strong>, para una subida \(h\) en un ángulo \(\beta\), tiene aceleración continua:</p>
+$$s(\theta) = h\left[\frac{\theta}{\beta} - \frac{1}{2\pi}\sin\!\left(\frac{2\pi\theta}{\beta}\right)\right], \qquad a(\theta) = \frac{2\pi h}{\beta^2}\sin\!\left(\frac{2\pi\theta}{\beta}\right).$$
+<p>El perfil de una leva de disco con seguidor de rodillo radial se obtiene sumando \(s(\theta)\) al radio base \(R_b\). El <em>ángulo de presión</em> entre la normal de contacto y la dirección del seguidor debe mantenerse bajo (del orden de 30° para seguidores de traslación); si es grande se aumenta \(R_b\).</p>
+<div class="interactivo" id="i-leva">
+  <h4>Interactivo · Leva de disco con ley cicloidal</h4>
+  <div class="rejilla rejilla--2" style="gap:12px">
+    <canvas class="leva" data-ratio="0.8" aria-label="Leva girando con su seguidor"></canvas>
+    <canvas class="grafica" data-ratio="0.8" aria-label="Diagrama de desplazamiento, velocidad y aceleración"></canvas>
+  </div>
+  <div class="controles">
+    <label>Subida h <input type="range" id="lv-h" min="5" max="40" value="25" data-u=" mm"><output for="lv-h"></output></label>
+    <label>β subida <input type="range" id="lv-b1" min="40" max="170" value="120" data-u="°"><output for="lv-b1"></output></label>
+    <label>β retorno <input type="range" id="lv-b2" min="40" max="170" value="120" data-u="°"><output for="lv-b2"></output></label>
+  </div>
+  <p class="lectura">Programa: subida de 0° a β, detención hasta 180°, retorno y detención. Reduce β y observa cómo crece la aceleración.</p>
+</div>
+<div class="caja-nota"><p><strong>Levas electrónicas.</strong> En una máquina con servos el perfil no se mecaniza: se guarda como tabla y un eje esclavo sigue la posición de un eje maestro. En los controladores Logix esto se hace con instrucciones como MAPC (leva de posición) y MAG (engranaje electrónico), que se trabajan en las guías 5 y 6 de Servomecanismos. Las leyes de movimiento de esta sección siguen valiendo: definen el perfil de esa tabla.</p></div>
+
+<h3 id="transmisiones">Transmisiones e inercia reflejada</h3>
+<p>Entre el motor y la carga suele haber una reducción, un tornillo de bolas o una banda. Para el control lo importante es cuánta inercia «ve» el motor. Con una reducción \(N = \omega_{motor}/\omega_{carga}\), la inercia de la carga se refleja dividida por \(N^2\); en un tornillo de paso \(p\) y en un piñón o polea de radio \(r\), una masa \(m\) que se traslada equivale a:</p>
+$$J_{ref} = \frac{J_L}{N^2}, \qquad J_{tornillo} = m\left(\frac{p}{2\pi}\right)^2, \qquad J_{banda} = m\,r^2.$$
+<p>La relación entre la inercia reflejada y la del rotor condiciona la sintonía: los fabricantes recomiendan mantenerla dentro de un rango (como regla práctica, por debajo de unas 10 veces) para que el lazo de velocidad sea rápido y no resuene. En la guía 3 se configura este escalado en el eje del laboratorio.</p>
+<figure class="figura"><div class="lienzo" style="padding:0"><img src="assets/img/guias/guia3-escalado-eje.jpg" alt="Configuración del escalado de un eje rotatorio en el software de programación" loading="lazy"></div><figcaption>Escalado de un eje con transmisión rotatoria, tomado de la guía 3 de Servomecanismos.</figcaption></figure>
+
+<!-- ======================= 2. MOTORES ======================= -->
+<h2 id="motores">2. Motores eléctricos y su mando</h2>
+<p>La mayoría de los movimientos de una planta los hacen motores de inducción que solo necesitan arrancar, parar e invertir; los movimientos que exigen posición precisa se dejan a servomotores. Esta sección cubre lo primero: cómo funciona el motor asíncrono y cómo se gobierna con contactores, relés y, hoy, con un PLC.</p>
+
+<h3 id="induccion">El motor de inducción trifásico</h3>
+<p>Tres devanados desfasados 120° y alimentados con corrientes trifásicas crean un campo magnético que gira a la <strong>velocidad de sincronismo</strong>. El rotor (jaula de ardilla) gira algo más lento; esa diferencia, el <strong>deslizamiento</strong>, es la que induce corrientes en él y produce par. Con \(f\) la frecuencia de la red y \(p\) el número de polos:</p>
+$$n_s = \frac{120\,f}{p}\ \text{[rpm]}, \qquad s = \frac{n_s - n}{n_s}, \qquad T(s) \approx \frac{2\,T_{max}}{s/s_k + s_k/s}\ \ \text{(fórmula de Kloss)}.$$
+<p>En Colombia la red es de 60 Hz, así que un motor de 4 polos tiene \(n_s = 1800\) rpm y gira cerca de 1750 rpm a plena carga. Al arrancar (\(s=1\)) la corriente es de 5 a 8 veces la nominal, lo que motiva los métodos de arranque que siguen. Si se varía \(f\) manteniendo \(V/f\) constante, la curva se desplaza sin perder par máximo: es el principio del variador de frecuencia.</p>
+<div class="interactivo" id="i-ind">
+  <h4>Interactivo · Curva par-velocidad y punto de operación</h4>
+  <canvas data-ratio="0.5" aria-label="Curva par-velocidad del motor de inducción"></canvas>
+  <div class="controles">
+    <label>Frecuencia (V/f constante) <input type="range" id="in-f" min="10" max="60" value="60" data-u=" Hz"><output for="in-f"></output></label>
+    <label><input type="radio" name="carga" value="cte" checked> Carga de par constante (banda)</label>
+    <label><input type="radio" name="carga" value="cuad"> Carga cuadrática (ventilador, bomba)</label>
+  </div>
+  <p class="lectura" id="in-lec"></p>
+</div>
+
+<h3 id="elementos">Elementos del mando eléctrico</h3>
+<p>Un arrancador separa el <strong>circuito de potencia</strong>, que lleva la energía al motor, del <strong>circuito de mando</strong>, que decide cuándo se energiza. Los elementos básicos son:</p>
+<table>
+  <thead><tr><th>Elemento</th><th>Designación usual</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td>Interruptor guardamotor o automático</td><td>Q1</td><td>Seccionamiento y protección contra cortocircuito (y sobrecarga, si es guardamotor).</td></tr>
+    <tr><td>Contactor</td><td>KM1, KM2…</td><td>Interruptor gobernado por una bobina (A1-A2); tiene contactos principales de potencia y auxiliares NA (13-14) y NC (21-22) para el mando.</td></tr>
+    <tr><td>Relé térmico</td><td>F1</td><td>Protección contra sobrecarga; su contacto NC 95-96 abre el mando.</td></tr>
+    <tr><td>Pulsadores</td><td>S0 (paro, NC), S1 (marcha, NA)</td><td>Órdenes del operador.</td></tr>
+    <tr><td>Pilotos</td><td>H1, H2…</td><td>Señalización de estado.</td></tr>
+  </tbody>
+</table>
+<p>Los símbolos de los esquemas siguen, de forma simplificada, la norma IEC 60617. La designación «KM, F, S» es la tradicional; la IEC 81346-2 vigente usa códigos de dos letras (por ejemplo QA para un contactor de potencia, SF para un pulsador, MA para un motor), así que revisa la convención de cada plano.</p>
+<div class="caja-alerta"><p><strong>Paro normalmente cerrado.</strong> El pulsador de paro y el relé térmico se cablean con contactos NC para que la falla sea segura: si un cable se corta, la máquina se detiene. En el PLC esa entrada vale 1 mientras nadie pulsa, por eso en Ladder se programa con un contacto <code>XIC</code> (examina si está cerrado) y no con <code>XIO</code>. Las paradas de emergencia, además, no se confían solo al programa: van por circuitos o relés de seguridad.</p></div>
+
+<h3 id="directo">Arranque directo con autorretención</h3>
+<p>El motor se conecta a plena tensión. Al pulsar S1 se energiza KM1 y su contacto auxiliar 13-14, en paralelo con S1, mantiene la bobina alimentada cuando se suelta el pulsador: es la <strong>autorretención</strong> (enclavamiento o «memoria»). S0 o el disparo de F1 abren la serie y el contactor cae.</p>
+<div class="rejilla rejilla--2">
+  <figure class="figura"><div class="lienzo" data-esquema="potenciaDirecto"></div><figcaption>Potencia: guardamotor Q1, contactor KM1, relé térmico F1 y motor M1.</figcaption></figure>
+  <figure class="figura"><div class="lienzo" data-esquema="mandoDirecto"></div><figcaption>Mando: paro NC en serie, marcha NA en paralelo con el auxiliar de KM1.</figcaption></figure>
+</div>
+<figure class="figura"><div class="lienzo" data-ladder="XIC(F1_Termico)XIC(S0_Paro)[XIC(S1_Marcha),XIC(KM1)]OTE(KM1);"></div><figcaption>El mismo circuito en Ladder: los contactos en serie son una AND, la rama paralela es una OR y la bobina <code>OTE</code> escribe la salida que energiza KM1.</figcaption></figure>
+
+<h3 id="inversion">Inversión de giro con enclavamiento</h3>
+<p>Para invertir un motor trifásico basta con intercambiar dos fases. Se usan dos contactores, KM1 (derecha) y KM2 (izquierda), que nunca deben cerrar a la vez porque producirían un cortocircuito entre fases. Se protegen con tres capas: <strong>enclavamiento eléctrico</strong> (el NC de cada contactor en serie con la bobina del otro), enclavamiento por pulsadores y, en tableros, un <strong>enclavamiento mecánico</strong> entre los dos contactores.</p>
+<div class="rejilla rejilla--2">
+  <figure class="figura"><div class="lienzo" data-esquema="potenciaInversion"></div><figcaption>Potencia: KM2 intercambia L1 y L3.</figcaption></figure>
+  <figure class="figura"><div class="lienzo" data-esquema="mandoInversion"></div><figcaption>Mando con enclavamiento eléctrico cruzado.</figcaption></figure>
+</div>
+<figure class="figura"><div class="lienzo" data-ladder="XIC(F1_Termico)XIC(S0_Paro)[XIC(S1_Der),XIC(KM1)]XIO(S2_Izq)XIO(KM2)OTE(KM1);|XIC(F1_Termico)XIC(S0_Paro)[XIC(S2_Izq),XIC(KM2)]XIO(S1_Der)XIO(KM1)OTE(KM2);"></div><figcaption>Inversión en Ladder. En el PLC conviene enclavar con la realimentación de los contactos auxiliares reales, no solo con las salidas, para detectar un contactor soldado.</figcaption></figure>
+
+<h3 id="estrella">Arranque estrella-triángulo</h3>
+<p>Un motor diseñado para trabajar en triángulo se arranca conectado en estrella: cada devanado recibe \(V/\sqrt{3}\), y la corriente de línea y el par de arranque se reducen a un tercio. Tras unos segundos, cuando el motor se acerca a su velocidad, se pasa a triángulo. La secuencia usa tres contactores: KM1 (línea), KM2 (estrella) y KM3 (triángulo). KM2 y KM3 se enclavan entre sí y entre la apertura de uno y el cierre del otro se deja una pausa de decenas de milisegundos para que el arco se extinga.</p>
+<figure class="figura"><div class="lienzo" data-esquema="potenciaEstrella"></div><figcaption>Potencia del arranque estrella-triángulo: KM2 une U2, V2 y W2; KM3 conecta cada final de devanado a otra fase.</figcaption></figure>
+<figure class="figura"><div class="lienzo" data-ladder="[XIC(PB_Marcha),XIC(KM_Linea)]XIC(PB_Paro)XIC(F_Termico)OTE(KM_Linea);|XIC(KM_Linea)TON(T_Estrella,4000,0);|XIC(KM_Linea)XIO(T_Estrella.DN)XIO(KM_Triangulo)OTE(KM_Estrella);|XIC(T_Estrella.DN)TON(T_Pausa,100,0);|XIC(KM_Linea)XIC(T_Pausa.DN)XIO(KM_Estrella)OTE(KM_Triangulo);"></div><figcaption>Programa del ejemplo 6 del simulador: 4 s en estrella, 100 ms de pausa y triángulo.</figcaption></figure>
+<p>En el <a href="simulador.html#ej=estrella&amp;l=LD">simulador</a> puedes correr este programa y ver la corriente y la velocidad del motor. El modelo incluye los retardos mecánicos de los contactores: si quitas la pausa, ambos contactos llegan a estar cerrados a la vez y aparece el cortocircuito.</p>
+
+<h3 id="variador">Arrancador suave y variador de frecuencia</h3>
+<p>El <strong>arrancador suave</strong> regula la tensión con tiristores en antiparalelo durante el arranque. Como el par crece con el cuadrado de la tensión, sirve para cargas que arrancan en vacío (bombas, ventiladores), pero no regula velocidad. El <strong>variador de frecuencia</strong> (VFD) rectifica la red, almacena energía en un bus de corriente continua y la convierte de nuevo en trifásica con un inversor de IGBT modulado por ancho de pulso (PWM), con frecuencia y tensión variables. En control escalar mantiene \(V/f\); en control vectorial separa las componentes de flujo y de par de la corriente, como lo hace un servodrive. Arranca con corriente cercana a la nominal, regula velocidad, frena y se programa por red industrial.</p>
+
+<h3 id="monofasico">Motor monofásico</h3>
+<p>Una sola fase produce un campo pulsante, no giratorio, y por eso el motor monofásico no arranca solo. Se añade un <strong>devanado auxiliar</strong> desplazado en el espacio y alimentado a través de un <strong>condensador</strong> que desfasa su corriente; los dos campos juntos aproximan un campo giratorio. En el motor de arranque por condensador, un interruptor centrífugo desconecta el auxiliar cuando el rotor alcanza cerca del 75 % de su velocidad; en el de condensador permanente (PSC) el auxiliar queda conectado. Para invertir el giro se intercambian los terminales del devanado auxiliar respecto al principal, normalmente con dos contactores enclavados como en el caso trifásico.</p>
+<figure class="figura"><div class="lienzo" data-esquema="monofasico"></div><figcaption>Motor monofásico con condensador de arranque e interruptor centrífugo.</figcaption></figure>
+
+<!-- ======================= 3. SERVOMOTORES ======================= -->
+<h2 id="servomotores">3. Servomotores y servoaccionamientos</h2>
+<p>Un <strong>servomecanismo</strong> es un sistema realimentado cuya salida es una magnitud mecánica (posición, velocidad o par) que debe seguir una referencia. Lo forman un motor, un sensor de posición, un amplificador de potencia y un controlador; la diferencia con un motor común no está en el motor sino en el lazo cerrado.</p>
+
+<h3 id="componentes">Componentes</h3>
+<ul>
+  <li><strong>Motor síncrono de imanes permanentes (PMSM).</strong> Estator trifásico y rotor con imanes; baja inercia, alto par por volumen y fuerza contraelectromotriz sinusoidal. Con control orientado al campo (FOC) el par es proporcional a la corriente en cuadratura: \(T = \tfrac{3}{2}\,p_p\,\lambda_m\, i_q\), con \(p_p\) los pares de polos y \(\lambda_m\) el flujo de los imanes.</li>
+  <li><strong>Realimentación.</strong> Encoder incremental (canales A y B en cuadratura, con cuatro flancos por línea, más un pulso índice Z), encoder absoluto de una o varias vueltas o resolver. Da la posición del rotor para la conmutación y para los lazos de velocidad y posición.</li>
+  <li><strong>Freno de retención</strong> opcional, para ejes verticales: sostiene la carga con el motor desenergizado. No está pensado para frenar en movimiento.</li>
+  <li><strong>Servodrive.</strong> Rectificador, bus de CC con condensadores, inversor de IGBT con PWM, resistencia de frenado para disipar la energía que devuelve la carga, y el procesador que cierra los lazos y se comunica con el controlador.</li>
+  <li><strong>Controlador de movimiento.</strong> Genera trayectorias (perfiles de velocidad, levas, engranajes electrónicos) y coordina ejes. En el laboratorio es un CompactLogix que manda al drive por EtherNet/IP.</li>
+</ul>
+
+<h3 id="cascada">Lazos en cascada</h3>
+<p>El servodrive cierra tres lazos anidados. El de <strong>corriente</strong> (par) es el más interno y rápido; a su alrededor, el de <strong>velocidad</strong>; y por fuera, el de <strong>posición</strong>. Cada lazo exterior se sintoniza varias veces más lento que el interior (una regla común es un factor de 5 a 10), de modo que, visto desde afuera, el lazo interno se comporta casi como una ganancia ideal. Las prealimentaciones de velocidad y aceleración entran sumándose en los puntos indicados.</p>
+<figure class="figura"><div class="lienzo">
+<svg class="esq" viewBox="0 0 820 230" width="820" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lazos de posición, velocidad y corriente en cascada">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2328"/></marker></defs>
+  <g fill="none" stroke="#1f2328" stroke-width="1.5">
+    <line x1="10" y1="80" x2="52" y2="80" marker-end="url(#fl)"/><circle cx="62" cy="80" r="10"/>
+    <line x1="72" y1="80" x2="98" y2="80" marker-end="url(#fl)"/><rect x="100" y="60" width="76" height="40" rx="3"/>
+    <line x1="176" y1="80" x2="218" y2="80" marker-end="url(#fl)"/><circle cx="228" cy="80" r="10"/>
+    <line x1="238" y1="80" x2="264" y2="80" marker-end="url(#fl)"/><rect x="266" y="60" width="76" height="40" rx="3"/>
+    <line x1="342" y1="80" x2="384" y2="80" marker-end="url(#fl)"/><circle cx="394" cy="80" r="10"/>
+    <line x1="404" y1="80" x2="430" y2="80" marker-end="url(#fl)"/><rect x="432" y="60" width="86" height="40" rx="3"/>
+    <line x1="518" y1="80" x2="548" y2="80" marker-end="url(#fl)"/><rect x="550" y="60" width="82" height="40" rx="3"/>
+    <line x1="632" y1="80" x2="662" y2="80" marker-end="url(#fl)"/><rect x="664" y="60" width="66" height="40" rx="3"/>
+    <line x1="730" y1="80" x2="810" y2="80" marker-end="url(#fl)"/>
+    <polyline points="590,100 590,150 394,150 394,92" marker-end="url(#fl)"/>
+    <polyline points="750,80 750,175 228,175 228,92" marker-end="url(#fl)"/>
+    <polyline points="780,80 780,205 62,205 62,92" marker-end="url(#fl)"/>
+    <polyline points="200,30 200,48 216,72" marker-end="url(#fl)" stroke="#005e88" stroke-dasharray="4 3"/>
+    <polyline points="368,30 368,48 384,72" marker-end="url(#fl)" stroke="#005e88" stroke-dasharray="4 3"/>
+  </g>
+  <text x="10" y="70">θ*</text><text x="138" y="85" text-anchor="middle">C. posición</text><text x="304" y="85" text-anchor="middle">C. velocidad</text><text x="475" y="85" text-anchor="middle">C. corriente</text>
+  <text x="591" y="78" text-anchor="middle">Inversor</text><text x="591" y="92" text-anchor="middle" class="t-peq">PWM</text><text x="697" y="78" text-anchor="middle">Motor</text><text x="697" y="92" text-anchor="middle" class="t-peq">+ carga</text>
+  <text x="795" y="70">θ</text><text x="180" y="72" class="t-peq">ω*</text><text x="346" y="72" class="t-peq">i*</text>
+  <text x="66" y="104" class="t-peq">−</text><text x="232" y="104" class="t-peq">−</text><text x="398" y="104" class="t-peq">−</text>
+  <text x="420" y="145" class="t-peq">corriente medida i</text><text x="420" y="170" class="t-peq">velocidad ω (derivada del encoder)</text><text x="420" y="200" class="t-peq">posición θ (encoder)</text>
+  <text x="200" y="24" text-anchor="middle" class="t-peq" fill="#005e88">FF velocidad</text><text x="368" y="24" text-anchor="middle" class="t-peq" fill="#005e88">FF aceleración</text>
+  <text x="475" y="125" text-anchor="middle" class="t-peq">kHz</text><text x="304" y="125" text-anchor="middle" class="t-peq">cientos de Hz</text><text x="138" y="125" text-anchor="middle" class="t-peq">decenas de Hz</text>
+</svg></div><figcaption>Estructura típica de un servoaccionamiento. Los anchos de banda son órdenes de magnitud; los valores reales dependen del drive, el motor y la carga.</figcaption></figure>
+
+<h3 id="modelo">Modelo del motor y la carga</h3>
+<p>Para diseñar el lazo de posición se usa un modelo sencillo. En el motor de CC, o en el PMSM con su lazo de corriente ya cerrado, las ecuaciones mecánica y eléctrica son:</p>
+$$J\dot\omega = K_t\,i - b\,\omega - T_L, \qquad L\frac{di}{dt} = v - R\,i - K_e\,\omega.$$
+<p>Si la inductancia es pequeña (o el lazo de corriente es mucho más rápido), la función de transferencia de tensión a posición es de segundo orden con un integrador:</p>
+$$G(s) = \frac{\Theta(s)}{V(s)} = \frac{K_m}{s\,(\tau_m s + 1)}, \qquad K_m = \frac{K_t}{Rb + K_tK_e}, \quad \tau_m = \frac{RJ}{Rb + K_tK_e}.$$
+<p>Las figuras interactivas de la sección 4 usan esta planta con \(K_m = 1\) y \(\tau_m = 0{,}1\) s. El integrador hace que un lazo de posición con solo acción proporcional no tenga error en estado estable ante un escalón de referencia, pero sí ante una rampa o un par de carga constante.</p>
+
+<h3 id="hardware">Equipos del laboratorio</h3>
+<p>Cada tablero del laboratorio tiene un controlador CompactLogix 1769-L30ERM con módulos de entradas y salidas, un servodrive Kinetix 350 y un servomotor de la serie MPL. Las guías de Servomecanismos recorren su conexión, la configuración de los ejes y la programación de movimiento.</p>
+<div class="rejilla rejilla--3">
+  <figure class="figura" style="margin:0"><div class="lienzo" style="padding:0"><img src="assets/img/guias/guia1-modulos-io.jpg" alt="Controlador y módulos de entradas y salidas en el tablero del laboratorio" loading="lazy"></div><figcaption>Controlador y módulos de E/S (guía 1).</figcaption></figure>
+  <figure class="figura" style="margin:0"><div class="lienzo" style="padding:0"><img src="assets/img/guias/guia2-drive-kinetix.jpg" alt="Servodrive conectado en el tablero" loading="lazy"></div><figcaption>Servodrive conectado (guía 2).</figcaption></figure>
+  <figure class="figura" style="margin:0"><div class="lienzo" style="padding:0;display:grid;place-items:center"><img src="assets/img/guias/guia2-servomotor-mpl.jpg" alt="Servomotor de imanes permanentes del laboratorio" loading="lazy" style="max-height:230px"></div><figcaption>Servomotor del laboratorio (guía 2).</figcaption></figure>
+</div>
+
+<!-- ======================= 4. CONTROL ======================= -->
+<h2 id="control">4. Control de servomecanismos</h2>
+<p>El objetivo del controlador es que la posición \(\theta(t)\) siga a la referencia \(\theta^*(t)\) con rapidez, poco sobrepaso, error pequeño y robustez frente a cambios de carga y errores de modelo. Las mismas especificaciones se pueden expresar y diseñar de varias formas: en el tiempo, en la frecuencia, en tiempo discreto y en el espacio de estados. Cada una ilumina un aspecto distinto del mismo lazo.</p>
+<figure class="figura"><div class="lienzo">
+<svg class="esq" viewBox="0 0 640 130" width="640" height="130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lazo cerrado con controlador y planta">
+  <g fill="none" stroke="#1f2328" stroke-width="1.5">
+    <line x1="20" y1="50" x2="88" y2="50" marker-end="url(#fl)"/><circle cx="98" cy="50" r="10"/><line x1="108" y1="50" x2="168" y2="50" marker-end="url(#fl)"/>
+    <rect x="170" y="28" width="110" height="44" rx="3"/><line x1="280" y1="50" x2="338" y2="50" marker-end="url(#fl)"/><circle cx="348" cy="50" r="10"/>
+    <line x1="358" y1="50" x2="408" y2="50" marker-end="url(#fl)"/><rect x="410" y="28" width="110" height="44" rx="3"/><line x1="520" y1="50" x2="620" y2="50" marker-end="url(#fl)"/>
+    <polyline points="580,50 580,110 98,110 98,62" marker-end="url(#fl)"/><line x1="348" y1="10" x2="348" y2="38" marker-end="url(#fl)"/>
+  </g>
+  <text x="20" y="40">r = θ*</text><text x="122" y="42">e</text><text x="225" y="55" text-anchor="middle">C(s)</text><text x="300" y="42">u</text>
+  <text x="465" y="55" text-anchor="middle">G(s)</text><text x="600" y="40">y = θ</text><text x="356" y="18" class="t-peq">perturbación d (par de carga)</text><text x="102" y="76" class="t-peq">−</text>
+</svg></div><figcaption>Lazo cerrado de una realimentación unitaria: \(T(s) = \dfrac{C(s)G(s)}{1 + C(s)G(s)}\).</figcaption></figure>
+
+<h3 id="tiempo">Dominio del tiempo continuo</h3>
+<p>Con un controlador proporcional \(C(s)=K_p\) sobre la planta del motor, el lazo cerrado es un sistema de segundo orden estándar:</p>
+$$T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}, \qquad \omega_n = \sqrt{\frac{K_pK_m}{\tau_m}}, \qquad \zeta = \frac{1}{2\sqrt{K_pK_m\tau_m}}.$$
+<p>Su respuesta al escalón se describe con el sobrepaso, el tiempo de pico y el tiempo de establecimiento:</p>
+$$M_p = e^{-\zeta\pi/\sqrt{1-\zeta^2}}, \qquad t_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}, \qquad t_s(2\,\%) \approx \frac{4}{\zeta\omega_n}.$$
+<p>Subir \(K_p\) hace el sistema más rápido pero reduce \(\zeta\) y aumenta el sobrepaso: con solo un parámetro no se pueden fijar velocidad y amortiguamiento a la vez. El controlador <strong>PID</strong> añade dos grados de libertad:</p>
+$$u(t) = K_p\,e(t) + K_i\!\int_0^t e(\tau)\,d\tau + K_d\,\frac{de}{dt}.$$
+<p>La acción derivativa aporta amortiguamiento (en un servo es casi una realimentación de velocidad) y la integral elimina el error ante perturbaciones constantes, a costa de sobrepaso y de un posible <em>windup</em> cuando el actuador se satura. En la práctica la derivada se filtra y se aplica sobre la medida, no sobre el error, y la integral se congela durante la saturación (<em>anti-windup</em>).</p>
+<div class="interactivo" id="i-pid">
+  <h4>Interactivo · PID de posición sobre el modelo del servo</h4>
+  <canvas data-ratio="0.45" aria-label="Respuesta al escalón"></canvas>
+  <div class="controles">
+    <label>K<sub>p</sub> <input type="range" id="pd-kp" min="1" max="200" value="20"><output for="pd-kp"></output></label>
+    <label>K<sub>i</sub> <input type="range" id="pd-ki" min="0" max="200" value="0"><output for="pd-ki"></output></label>
+    <label>K<sub>d</sub> <input type="range" id="pd-kd" min="0" max="10" step="0.1" value="0" data-dec="1"><output for="pd-kd"></output></label>
+  </div>
+  <p class="lectura" id="pd-lec"></p>
+  <p class="lectura">Prueba: con K<sub>d</sub> = 0 sube K<sub>p</sub> y mira cómo cae ζ; luego agrega K<sub>d</sub> ≈ 1 para amortiguar sin perder velocidad.</p>
+</div>
+
+<h3 id="frecuencia">Dominio de la frecuencia</h3>
+<p>El análisis en frecuencia mira cómo responde la función de lazo abierto \(L(j\omega) = C(j\omega)G(j\omega)\) ante senoides. En el <strong>diagrama de Bode</strong> se leen dos medidas de robustez: el <strong>margen de fase</strong> en la frecuencia de cruce de ganancia \(\omega_c\) (donde \(|L|=1\)) y el <strong>margen de ganancia</strong> en la frecuencia donde la fase vale −180°:</p>
+$$MF = 180^\circ + \angle L(j\omega_c), \qquad MG = -20\log_{10}|L(j\omega_{180})|\ \text{dB}.$$
+<p>El criterio de Nyquist justifica que, para una planta estable en lazo abierto como esta, el lazo cerrado es estable si ambos márgenes son positivos. Además, \(\omega_c\) aproxima el ancho de banda del lazo cerrado y el margen de fase se relaciona con el amortiguamiento (para \(\zeta \lesssim 0{,}7\), \(MF \approx 100\,\zeta\) en grados). Un <strong>compensador de adelanto</strong> \(C(s)=K\,\frac{1+T_z s}{1+T_p s}\), con \(T_z > T_p\), suma fase cerca del cruce; su fase máxima es \(\sin\phi_m = \frac{\alpha-1}{\alpha+1}\), con \(\alpha=T_z/T_p\), en \(\omega = 1/\sqrt{T_zT_p}\).</p>
+<div class="interactivo" id="i-bode">
+  <h4>Interactivo · Bode de L(s) = K / (s (τ₁s + 1)(0,01 s + 1))</h4>
+  <canvas class="mag" data-ratio="0.32" aria-label="Magnitud"></canvas>
+  <canvas class="fase" data-ratio="0.32" aria-label="Fase"></canvas>
+  <div class="controles">
+    <label>K <input type="range" id="bd-k" min="1" max="300" value="20"><output for="bd-k"></output></label>
+    <label>τ₁ <input type="range" id="bd-t1" min="0.02" max="0.5" step="0.01" value="0.1" data-dec="2" data-u=" s"><output for="bd-t1"></output></label>
+    <label><input type="checkbox" id="bd-lead"> Añadir adelanto (1 + 0,05 s)/(1 + 0,005 s)</label>
+  </div>
+  <p class="lectura" id="bd-lec"></p>
+</div>
+
+<h3 id="discreto">Control en tiempo discreto</h3>
+<p>El drive y el PLC no calculan de forma continua: muestrean la medida cada \(T_s\), calculan y mantienen la salida constante hasta la siguiente muestra (retenedor de orden cero, ZOH). El sistema se describe entonces con la <strong>transformada Z</strong>, donde \(z = e^{sT_s}\): el semiplano izquierdo de \(s\) se convierte en el interior del círculo unitario, y el lazo discreto es estable si todos sus polos cumplen \(|z|<1\). El equivalente ZOH de una planta y dos formas de discretizar un controlador son:</p>
+$$G(z) = (1-z^{-1})\,\mathcal{Z}\!\left\{\frac{G(s)}{s}\right\}, \qquad \text{Euler: } s \approx \frac{z-1}{T_s}, \qquad \text{Tustin: } s \approx \frac{2}{T_s}\frac{z-1}{z+1}.$$
+<p>Por ejemplo, para \(G(s) = 1/(\tau s+1)\) se obtiene \(G(z) = \frac{1-a}{z-a}\) con \(a = e^{-T_s/\tau}\). El PID discreto suele programarse en forma incremental, que evita saltos al cambiar de modo y facilita el anti-windup:</p>
+$$\Delta u[k] = K_p\,(e[k]-e[k-1]) + K_iT_s\,e[k] + \frac{K_d}{T_s}\,(e[k]-2e[k-1]+e[k-2]).$$
+<p>Muestrear agrega un retardo efectivo de alrededor de \(T_s/2\) que se come margen de fase. Como regla práctica se muestrea entre 10 y 30 veces más rápido que el ancho de banda deseado del lazo; por eso el lazo de corriente corre a kilohercios dentro del drive y no en la tarea del PLC.</p>
+<div class="interactivo" id="i-disc">
+  <h4>Interactivo · PI continuo frente a PI muestreado (planta 1/(0,2 s + 1), K<sub>p</sub> = 2, K<sub>i</sub> = 20)</h4>
+  <canvas data-ratio="0.45" aria-label="Respuesta continua y discreta"></canvas>
+  <div class="controles"><label>Periodo de muestreo T<sub>s</sub> <input type="range" id="ds-t" min="1" max="160" value="20" data-u=" ms"><output for="ds-t"></output></label></div>
+  <p class="lectura" id="ds-lec"></p>
+</div>
+
+<h3 id="estados">Control moderno: espacio de estados</h3>
+<p>El enfoque de estados describe el sistema con ecuaciones diferenciales de primer orden y trabaja directamente con todas las variables internas, lo que se extiende de forma natural a sistemas con varias entradas y salidas:</p>
+$$\dot{x} = A x + B u, \qquad y = C x.$$
+<p>Para el motor, con estados \(x = [\theta\ \ \omega]^T\):</p>
+$$A = \begin{bmatrix}0 & 1\\ 0 & -1/\tau_m\end{bmatrix}, \qquad B = \begin{bmatrix}0\\ K_m/\tau_m\end{bmatrix}, \qquad C = \begin{bmatrix}1 & 0\end{bmatrix}.$$
+<p>El sistema es <strong>controlable</strong> si la matriz \(\mathcal{C} = [B\ \ AB\ \cdots\ A^{n-1}B]\) tiene rango \(n\); entonces una realimentación de estados \(u = -Kx + N r\) puede ubicar los polos de \(A-BK\) donde se quiera. Igualando \(\det(sI - A + BK)\) con \(s^2 + 2\zeta\omega_n s + \omega_n^2\):</p>
+$$k_1 = \frac{\omega_n^2\,\tau_m}{K_m}, \qquad k_2 = \frac{(2\zeta\omega_n - 1/\tau_m)\,\tau_m}{K_m}, \qquad N = k_1.$$
+<p>Para órdenes mayores se usa la fórmula de Ackermann. Si no se miden todos los estados, un <strong>observador</strong> \(\dot{\hat x} = A\hat x + Bu + L_o(y - C\hat x)\) los estima; cuando el par \((A,C)\) es <strong>observable</strong>, los polos de \(A - L_oC\) se ubican libremente, y por el principio de separación el controlador y el observador se diseñan por separado. El regulador <strong>LQR</strong> elige \(K\) minimizando \(J = \int_0^\infty (x^TQx + u^TRu)\,dt\), con \(K = R^{-1}B^TP\) y \(P\) solución de la ecuación de Riccati \(A^TP + PA - PBR^{-1}B^TP + Q = 0\). Para rechazar perturbaciones constantes se aumenta el estado con la integral del error.</p>
+<div class="interactivo" id="i-ss">
+  <h4>Interactivo · Ubicación de polos en el servo</h4>
+  <div class="rejilla rejilla--2" style="grid-template-columns: 1.6fr 1fr; gap:12px">
+    <canvas data-ratio="0.55" aria-label="Respuesta con realimentación de estados"></canvas>
+    <canvas class="polos" data-ratio="0.9" aria-label="Plano s con los polos"></canvas>
+  </div>
+  <div class="controles">
+    <label>ζ deseado <input type="range" id="ss-z" min="0.2" max="1.5" step="0.05" value="0.7" data-dec="2"><output for="ss-z"></output></label>
+    <label>ω<sub>n</sub> deseada <input type="range" id="ss-w" min="5" max="60" value="20" data-u=" rad/s"><output for="ss-w"></output></label>
+  </div>
+  <p class="lectura" id="ss-lec"></p>
+</div>
+
+<h3 id="feedforward">Prealimentación (feedforward)</h3>
+<p>Un lazo realimentado solo actúa cuando ya hay error. Si la trayectoria se conoce de antemano, como pasa siempre en control de movimiento, se puede calcular la entrada que el modelo necesitaría para seguirla y sumarla a la del lazo: \(u = u_{ff} + u_{fb}\). Invirtiendo la planta del motor:</p>
+$$u_{ff}(t) = \frac{\tau_m\,\ddot\theta^*(t) + \dot\theta^*(t)}{K_m}.$$
+<p>El término en \(\dot\theta^*\) es la prealimentación de velocidad y el término en \(\ddot\theta^*\) la de aceleración, que en un servodrive aparecen como ganancias ajustables en las propiedades del eje. La realimentación queda a cargo solo de lo que el modelo no explica: perturbaciones y errores de parámetros. La prealimentación no cambia los polos del lazo, así que no compromete la estabilidad, pero exige perfiles suaves: por eso los generadores de trayectoria usan leyes como la cicloidal o perfiles con jerk limitado (curva S).</p>
+<div class="interactivo" id="i-ff">
+  <h4>Interactivo · Seguimiento de un movimiento cicloidal de 1 rad en 0,5 s (PD + FF)</h4>
+  <div class="controles"><button class="activo" data-ff="1">Con prealimentación</button><button data-ff="0">Sin prealimentación</button>
+    <label>Error de modelo en τ <input type="range" id="ff-e" min="-50" max="50" value="0" data-u=" %"><output for="ff-e"></output></label></div>
+  <canvas data-ratio="0.45" aria-label="Error de seguimiento"></canvas>
+  <p class="lectura" id="ff-lec"></p>
+</div>
+
+<h3 id="tendencias">Tendencias actuales</h3>
+<ul>
+  <li><strong>Control predictivo (MPC).</strong> Resuelve en cada muestra un problema de optimización sobre un horizonte, respetando límites de par, velocidad y posición. Ya se ejecuta en drives y PLC de gama alta, también en versiones de control directo de los transistores del inversor.</li>
+  <li><strong>Observadores de perturbación y ADRC.</strong> Estiman en línea el par de carga y los errores de modelo y los compensan, con poca dependencia del modelo exacto.</li>
+  <li><strong>Autoajuste e identificación.</strong> Los drives miden inercia y fricción, sintonizan los lazos y aplican filtros de muesca contra resonancias de forma automática.</li>
+  <li><strong>Supresión de vibraciones.</strong> Moldeado de la entrada (<em>input shaping</em>) y perfiles de jerk limitado para mover rápido cargas flexibles sin excitar sus modos.</li>
+  <li><strong>Gemelos digitales y puesta en marcha virtual.</strong> El programa del PLC se prueba contra un modelo físico de la máquina, como se hace en el curso con NX Mechatronics Concept Designer, antes de tocar el equipo real.</li>
+  <li><strong>Control basado en datos y aprendizaje.</strong> Control por aprendizaje iterativo para tareas repetitivas y aprendizaje por refuerzo como línea de investigación, normalmente encima de un lazo clásico que garantiza seguridad.</li>
+  <li><strong>Redes deterministas.</strong> Ejes sincronizados por EtherNet/IP con CIP Motion y CIP Sync, EtherCAT o TSN, con relojes distribuidos de submicrosegundos.</li>
+</ul>
+
+<details class="caja-curiosos" id="consenso">
+  <summary>Para los curiosos: control por consenso distribuido</summary>
+  <p>¿Y si no hay un controlador central? En una red de agentes (robots, ejes, generadores, drones) cada uno puede actualizar su estado usando solo la información de sus vecinos y aun así llegar a un acuerdo global. La red se modela con un grafo \(\mathcal{G}=(\mathcal{V},\mathcal{E})\), su matriz de adyacencia \(A\), la matriz de grados \(D\) y la <strong>matriz laplaciana</strong> \(\mathcal{L} = D - A\). El protocolo de consenso más simple es:</p>
+  $$\dot x_i = \sum_{j\in\mathcal{N}_i} (x_j - x_i) \quad\Longleftrightarrow\quad \dot x = -\mathcal{L}\,x.$$
+  <p>Si cada agente tiene un estado de dimensión \(n\) (por ejemplo su posición en el plano, \(n=2\)), la dinámica conjunta se escribe con el producto de Kronecker: \(\dot{\mathbf{x}} = -(\mathcal{L}\otimes I_n)\,\mathbf{x}\). Para un grafo no dirigido y conexo, \(\mathcal{L}\) es simétrica y semidefinida positiva, con valores propios \(0=\lambda_1<\lambda_2\le\cdots\le\lambda_N\). El autovector de \(\lambda_1\) es \(\mathbf{1}\), así que todos convergen al <strong>promedio</strong> de los estados iniciales, que se conserva en el tiempo:</p>
+  $$\lim_{t\to\infty} x(t) = \frac{1}{N}\mathbf{1}\mathbf{1}^T x(0), \qquad \|x(t) - \bar{x}\mathbf{1}\| \le e^{-\lambda_2 t}\,\|x(0) - \bar{x}\mathbf{1}\|.$$
+  <p>El segundo valor propio \(\lambda_2\), llamado <em>conectividad algebraica</em> o valor de Fiedler, fija la velocidad de convergencia: un grafo completo converge mucho más rápido que una cadena. Con variantes del protocolo (grafos dirigidos, líderes, retardos, dinámicas de segundo orden) se diseñan formaciones de robots, sincronización de ejes sin maestro y reparto de carga en microrredes.</p>
+  <div class="interactivo" id="i-cons">
+    <h4>Interactivo · Siete agentes en el plano: ẋ = −k (L ⊗ I₂) x</h4>
+    <div class="controles"><button class="activo" data-grafo="anillo">Anillo</button><button data-grafo="camino">Camino</button><button data-grafo="estrella">Estrella</button><button data-grafo="completo">Completo</button><button data-reinicia>Reiniciar</button>
+      <label>k <input type="range" id="cs-k" min="0.1" max="2" step="0.1" value="0.6" data-dec="1"><output for="cs-k"></output></label></div>
+    <canvas data-ratio="0.55" aria-label="Agentes convergiendo al consenso"></canvas>
+    <p class="lectura" id="cs-lec"></p>
+  </div>
+</details>
+
+<h2 id="referencias">Referencias</h2>
+<ol class="referencias">
+  <li>R. L. Norton, <em>Design of Machinery</em>, McGraw-Hill. Síntesis y análisis de eslabonamientos y levas.</li>
+  <li>J. J. Uicker, G. R. Pennock y J. E. Shigley, <em>Theory of Machines and Mechanisms</em>, Oxford University Press.</li>
+  <li>S. J. Chapman, <em>Electric Machinery Fundamentals</em>, McGraw-Hill.</li>
+  <li>K. Ogata, <em>Ingeniería de control moderna</em>, Pearson.</li>
+  <li>G. F. Franklin, J. D. Powell y A. Emami-Naeini, <em>Feedback Control of Dynamic Systems</em>, Pearson.</li>
+  <li>K. J. Åström y R. M. Murray, <em>Feedback Systems: An Introduction for Scientists and Engineers</em>, Princeton University Press (versión en línea gratuita de los autores).</li>
+  <li>K. J. Åström y B. Wittenmark, <em>Computer-Controlled Systems</em>, Dover.</li>
+  <li>G. Ellis, <em>Control System Design Guide</em>, Butterworth-Heinemann. Sintonía de servos, lazos en cascada y prealimentación.</li>
+  <li>R. Olfati-Saber, J. A. Fax y R. M. Murray, «Consensus and cooperation in networked multi-agent systems», <em>Proceedings of the IEEE</em>, 95(1), 2007.</li>
+  <li>M. Mesbahi y M. Egerstedt, <em>Graph Theoretic Methods in Multiagent Networks</em>, Princeton University Press.</li>
+  <li>IEC 60617 (símbolos gráficos para esquemas) e IEC 81346-2 (designación de referencia).</li>
+</ol>
+<p class="nota" style="margin-top:24px">Los esquemas y figuras de esta página fueron elaborados para el laboratorio; las fotografías son de los equipos del laboratorio. Los nombres de productos se usan solo para identificar los equipos.</p>
+  </article>
+</div>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <div>LAB AUTO · Laboratorio de Automatización de Máquinas<small>Facultad de Ingeniería · Universidad Nacional de Colombia, Sede Bogotá</small></div>
+    <div><a href="index.html#aviso-legal">Aviso legal y licencias</a></div>
+  </div>
+</footer>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/js/sim/nucleo.js"></script>
+<script src="assets/js/sim/vistas.js"></script>
+<script src="assets/js/esquemas.js"></script>
+<script src="assets/js/teoria.js"></script>
+</body>
+</html>

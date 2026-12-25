@@ -19,17 +19,16 @@
   <div class="contenedor cabecera__fila">
     <a class="marca" href="#inicio" aria-label="LAB AUTO, inicio">
       <span class="marca__sigla">LAB AUTO</span>
-      <span class="marca__nombre">Laboratorio de Automatización de Máquinas</span>
+      <span class="marca__nombre">Laboratorio de Automatización de Máquinas · UNAL Bogotá</span>
     </a>
     <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
     <nav id="navegacion" class="navegacion" aria-label="Secciones">
-      <a href="#laboratorio">Laboratorio</a>
-      <a href="#areas">Áreas</a>
-      <a href="#cursos">Cursos</a>
-      <a href="#proyectos">Proyectos de estudiantes</a>
-      <a href="#profesores">Profesores</a>
-      <a href="#normas">Normas</a>
+      <a href="#inicio" class="actual">Inicio</a>
+      <a href="teoria.html">Mecanismos y control</a>
+      <a href="plc.html">Programación PLC</a>
+      <a href="#guias">Guías</a>
       <a href="#contacto">Contacto</a>
+      <a href="simulador.html" class="destacado">Simulador</a>
     </nav>
   </div>
 </header>
@@ -45,14 +44,29 @@
         <p class="entrada">Automatización industrial de punta a punta: del tablero que arranca un motor al controlador que coordina varios servomotores, supervisado por un SCADA y validado contra su gemelo digital.</p>
         <p class="datos-clave">Facultad de Ingeniería · Departamento de Ingeniería Mecánica y Mecatrónica · Laboratorio 411-101</p>
         <div class="acciones">
-          <a class="boton boton--primario" href="#cursos">Ver cursos</a>
-          <a class="boton" href="https://github.com/Laboratorio-Automatizacion-UNAL">Repositorios en GitHub</a>
+          <a class="boton boton--primario" href="#aprende">Aprender</a>
+          <a class="boton" href="simulador.html">Abrir el simulador de PLC</a>
+          <a class="boton" href="#guias">Guías del laboratorio</a>
         </div>
       </div>
       <figure class="portada__foto">
         <img src="assets/img/laboratorio-automatizacion-maquinas-411-101.jpg" alt="Laboratorio 411-101: tableros PAC CompactLogix, tablero HMI, banco de control de motores y panel neumático SMC" width="1600" height="721">
         <figcaption>Laboratorio 411-101: tableros PAC, tablero HMI, banco de control de motores y panel neumático.</figcaption>
       </figure>
+    </div>
+  </section>
+
+
+  <!-- Aprende -->
+  <section id="aprende" class="seccion seccion--alterna">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Aprende</h2>
+      <p class="bajada">Material abierto para estudiar antes, durante y después de las prácticas: teoría con figuras interactivas y un simulador de PLC que corre en el navegador.</p>
+      <div class="aprende">
+        <a class="tarjeta" href="teoria.html"><span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#005e88" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="9" cy="7" r="2"/><path d="M5 18 9 7l8 3 2 8M2 21h20"/></svg></span><h3>Mecanismos, motores y servomecanismos</h3><p>Cadenas abiertas y cerradas, levas, mando de motores monofásicos y trifásicos, servoaccionamientos y control en tiempo, frecuencia, tiempo discreto y espacio de estados.</p><span class="enlace">Ir a la teoría →</span></a>
+        <a class="tarjeta" href="plc.html"><span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#005e88" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16M21 4v16M3 9h4M10 9h1M14 9h1M18 9h3M7 7v4M10 7v4M11 7v4M14 7v4M15 7v4"/><circle cx="18" cy="9" r="2"/><path d="M3 16h18"/></svg></span><h3>Programación de PLC</h3><p>Ciclo de scan, IEC 61131-3 y sus cinco lenguajes, ISA-95 e ISA-88, Ladder, Texto Estructurado, GRAFCET y su traducción a Ladder.</p><span class="enlace">Ir a programación →</span></a>
+        <a class="tarjeta" href="simulador.html"><span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#005e88" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M7 12l3-3 2 2 4-4"/></svg></span><h3>Simulador de PLC</h3><p>Seis procesos animados en 3D: banda con sensores, tanque, celda con dos robots, paletizado, robot delta y estrella-triángulo, programables en Ladder, GRAFCET y ST.</p><span class="enlace">Abrir el simulador →</span></a>
+      </div>
     </div>
   </section>
 
@@ -80,12 +94,12 @@
     <div class="contenedor">
       <h2 class="titulo-seccion">Áreas de trabajo</h2>
       <div class="rejilla rejilla--3">
-        <article class="tarjeta"><h3>Tableros y control de motores</h3><p>Circuitos de mando y potencia: arranque directo, inversión de giro, estrella-triángulo, arrancador suave y variador de frecuencia.</p></article>
+        <article class="tarjeta"><h3>Tableros y control de motores</h3><p>Circuitos de mando y potencia: arranque directo, inversión de giro, estrella-triángulo, arrancador suave y variador de frecuencia.</p><a class="enlace" href="teoria.html#motores">Teoría y esquemas →</a></article>
         <article class="tarjeta"><h3>Neumática y electroneumática</h3><p>Diseño y montaje de circuitos en el panel SMC y su gobierno desde un PLC.</p></article>
-        <article class="tarjeta"><h3>PLC y PAC de varias marcas</h3><p>Control discreto y secuencial en los lenguajes de la IEC 61131-3 con Allen-Bradley, Siemens y Schneider Electric.</p></article>
-        <article class="tarjeta"><h3>Control de movimiento</h3><p>Ejes, servodrives y perfiles de movimiento con CompactLogix 1769-L30ERM, Kinetix 350 y Studio 5000.</p></article>
+        <article class="tarjeta"><h3>PLC y PAC de varias marcas</h3><p>Control discreto y secuencial en los lenguajes de la IEC 61131-3 con Allen-Bradley, Siemens y Schneider Electric.</p><a class="enlace" href="plc.html">Programación PLC →</a></article>
+        <article class="tarjeta"><h3>Control de movimiento</h3><p>Ejes, servodrives y perfiles de movimiento con CompactLogix 1769-L30ERM, Kinetix 350 y Studio 5000.</p><a class="enlace" href="teoria.html#servomotores">Servomecanismos y control →</a></article>
         <article class="tarjeta"><h3>Comunicaciones industriales y SCADA</h3><p>EtherNet/IP, OPC DA, OPC UA, Modbus y MQTT; supervisión con HMI PanelView y Node-RED.</p></article>
-        <article class="tarjeta"><h3>Gemelos digitales</h3><p>Puesta en marcha virtual del programa contra un modelo de la máquina en Siemens NX MCD, Logix Emulate y Factory I/O.</p></article>
+        <article class="tarjeta"><h3>Gemelos digitales</h3><p>Puesta en marcha virtual del programa contra un modelo de la máquina en Siemens NX MCD, Logix Emulate y Factory I/O.</p><a class="enlace" href="simulador.html">Practica en el simulador →</a></article>
       </div>
       <figure class="figura-ancha">
         <img src="assets/img/tablero-control-de-motores.jpg" alt="Banco de control de motores del laboratorio con sus componentes señalados" width="871" height="611" loading="lazy">
@@ -94,8 +108,37 @@
     </div>
   </section>
 
+
+  <!-- Guías -->
+  <section id="guias" class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Guías del laboratorio</h2>
+      <p class="bajada">Guías paso a paso con capturas de pantalla y fotos de los equipos reales del laboratorio. Están en el repositorio del curso de Servomecanismos y sirven para cualquier práctica con los PAC CompactLogix, los servodrives Kinetix 350 y los servomotores del laboratorio.</p>
+
+      <h3 class="subtitulo">Software: instalación legal y primeros pasos</h3>
+      <div class="rejilla rejilla--3">
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/blob/main/guias-pac-y-servomecanismos/00-instalacion-software/01-software-y-licencias.md"><div class="tarjeta__img"><img src="assets/img/guias/proyecto-rem-run.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía de software</p><h3>Software y licencias</h3><p>Qué programa se usa en cada curso, dónde obtenerlo de la fuente oficial, qué versiones de prueba existen y qué licencias ofrece la universidad.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/blob/main/guias-pac-y-servomecanismos/00-instalacion-software/02-studio5000-emulate-rslinx.md"><div class="tarjeta__img"><img src="assets/img/guias/instalacion-logix-emulate.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Software · Rockwell</p><h3>Studio 5000, Logix Emulate y RSLinx</h3><p>Crear el controlador emulado, configurar la comunicación y descargar un programa sin hardware.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/blob/main/guias-pac-y-servomecanismos/00-instalacion-software/03-opc-da-y-nx-mcd.md"><div class="tarjeta__img"><img src="assets/img/guias/instalacion-nx-mcd.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Software · gemelo digital</p><h3>OPC y NX Mechatronics Concept Designer</h3><p>Conectar el controlador emulado con el gemelo digital por OPC y correr la máquina virtual.</p><span class="enlace">Ver guía →</span></div></a>
+      </div>
+
+      <h3 class="subtitulo">PAC y servomecanismos</h3>
+      <div class="rejilla rejilla--4">
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-0-arquitectura-y-laboratorio"><div class="tarjeta__img"><img src="assets/img/laboratorio-automatizacion-maquinas-411-101.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 0</p><h3>Arquitectura y laboratorio</h3><p>PLC frente a PAC, la cadena PAC → drive → servomotor y la composición de cada tablero.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-1-proyecto-y-modulos-io"><div class="tarjeta__img"><img src="assets/img/guias/guia1-modulos-io.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 1</p><h3>Proyecto y módulos de E/S</h3><p>Crear el proyecto, elegir el controlador y configurar los módulos de entradas y salidas.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-2-drives-y-ejes"><div class="tarjeta__img"><img src="assets/img/guias/guia2-drive-kinetix.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 2</p><h3>Drives y ejes</h3><p>Conexión del servodrive y el motor, grupo de movimiento y creación de los ejes.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-3-escalado-y-puesta-en-marcha"><div class="tarjeta__img"><img src="assets/img/guias/guia3-escalado-eje.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 3</p><h3>Escalado y puesta en marcha</h3><p>Escalado, límites, pruebas de conexión y sintonía automática de los ejes.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-4-lenguajes-tags-y-estados-del-eje"><div class="tarjeta__img"><img src="assets/img/guias/guia4-mainroutine.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 4</p><h3>Lenguajes, tags y estados del eje</h3><p>Lenguajes de la IEC 61131-3, tags y las instrucciones que habilitan y rearman un eje.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-5-instrucciones-de-movimiento"><div class="tarjeta__img contener"><img src="assets/img/guias/guia5-instruccion-mam.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 5</p><h3>Instrucciones de movimiento</h3><p>MAS, MAH, MAJ, MAM y MAG: parar, referenciar, mover y engranar ejes.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/tree/main/guias-pac-y-servomecanismos/guia-6-secuencia-de-la-etiquetadora"><div class="tarjeta__img contener"><img src="assets/img/guias/guia6-etiquetadora.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Guía 6</p><h3>Secuencia de la etiquetadora</h3><p>Lógica por pasos con tres ejes coordinados: la máquina completa.</p><span class="enlace">Ver guía →</span></div></a>
+        <a class="tarjeta tarjeta--imagen" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos"><div class="tarjeta__img contener"><img src="assets/img/guias/guia2-servomotor-mpl.jpg" alt="" loading="lazy"></div><div class="tarjeta__cuerpo"><p class="etiqueta">Proyectos</p><h3>Proyecto académico, industrial y etiquetadora</h3><p>Los proyectos del curso, con su gemelo digital y la máquina etiquetadora como material complementario.</p><span class="enlace">Ver guía →</span></div></a>
+      </div>
+      <p class="nota" style="margin-top:20px">Las guías de PLC, robot ABB, SCADA en Node-RED e IIoT están en el repositorio de <a href="https://github.com/Laboratorio-Automatizacion-UNAL/Comunicaciones-Industriales-y-SCADA">Comunicaciones Industriales y SCADA</a>.</p>
+    </div>
+  </section>
+
   <!-- Cursos -->
-  <section id="cursos" class="seccion">
+  <section id="cursos" class="seccion seccion--alterna">
     <div class="contenedor">
       <h2 class="titulo-seccion">Cursos</h2>
       <div class="rejilla rejilla--2">
@@ -116,7 +159,7 @@
   </section>
 
   <!-- Proyectos de estudiantes -->
-  <section id="proyectos" class="seccion seccion--alterna">
+  <section id="proyectos" class="seccion">
     <div class="contenedor">
       <h2 class="titulo-seccion">Proyectos de estudiantes</h2>
 
@@ -130,7 +173,7 @@
   </section>
 
   <!-- Profesores -->
-  <section id="profesores" class="seccion">
+  <section id="profesores" class="seccion seccion--alterna">
     <div class="contenedor">
       <h2 class="titulo-seccion">Profesores asociados</h2>
       <div id="lista-profesores" class="rejilla rejilla--3"></div>
@@ -140,7 +183,7 @@
   </section>
 
   <!-- Normas -->
-  <section id="normas" class="seccion seccion--alterna">
+  <section id="normas" class="seccion">
     <div class="contenedor">
       <h2 class="titulo-seccion">Normas del laboratorio</h2>
       <p class="aviso">Ningún tablero se energiza y ningún actuador se mueve sin la autorización del docente o del monitor.</p>
@@ -151,6 +194,25 @@
         <li>Antes de descargar un programa, confirma el número de PAC y la IP rotulados en el tablero asignado.</li>
         <li>Al terminar: controladores en modo <em>Program</em>, fuera de línea, equipos desenergizados y puesto ordenado.</li>
         <li>Reporta cualquier falla al monitor o al ingeniero laboratorista; no intentes reparar el equipo.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- Aviso legal -->
+  <section id="aviso-legal" class="seccion seccion--alterna">
+    <div class="contenedor dos-columnas">
+      <div>
+        <h2 class="titulo-seccion">Software y aviso legal</h2>
+        <p class="prosa">Este sitio y los repositorios de LAB AUTO no distribuyen software comercial, instaladores, máquinas virtuales ni licencias. Cada programa se obtiene de su fabricante, en su versión de prueba oficial o con las licencias institucionales de la universidad.</p>
+        <a class="boton" href="https://github.com/Laboratorio-Automatizacion-UNAL/Servomecanismos/blob/main/guias-pac-y-servomecanismos/00-instalacion-software/01-software-y-licencias.md">Guía de software y licencias</a>
+      </div>
+      <ul class="legal">
+        <li>Studio 5000, Logix, CompactLogix, Kinetix, FactoryTalk y RSLinx son marcas de Rockwell Automation; NX y TIA Portal, de Siemens; Factory I/O, de Real Games; RobotStudio, de ABB. Los nombres se usan solo para identificar el software y los equipos del laboratorio.</li>
+        <li>El simulador de PLC es un desarrollo propio con fines educativos. Su interfaz se inspira en los entornos de programación industriales, pero no contiene ni reproduce software de ningún fabricante y no está afiliado a ellos.</li>
+        <li>Las fotografías corresponden a los equipos del laboratorio. Los esquemas, diagramas y figuras interactivas fueron elaborados para LAB AUTO; las capturas de pantalla de software se usan con fines de enseñanza.</li>
+        <li>Bibliotecas de terceros incluidas en el sitio: <a href="assets/vendor/three/LICENSE">three.js</a> (licencia MIT) para las animaciones 3D y <a href="assets/vendor/katex/LICENSE">KaTeX</a> (licencia MIT) para las ecuaciones.</li>
+        <li>¿Encontraste contenido que no debería estar aquí? Escribe a la coordinación y se retira.</li>
       </ul>
     </div>
   </section>
@@ -180,7 +242,7 @@
 <footer class="pie">
   <div class="contenedor pie__fila">
     <span>LAB AUTO · Laboratorio de Automatización de Máquinas · Universidad Nacional de Colombia<br><small>Los nombres de productos y marcas citados pertenecen a sus respectivos titulares.</small></span>
-    <a href="#inicio">Volver arriba ↑</a>
+    <span><a href="#aviso-legal">Aviso legal y licencias</a> · <a href="#inicio">Volver arriba ↑</a></span>
   </div>
 </footer>
 

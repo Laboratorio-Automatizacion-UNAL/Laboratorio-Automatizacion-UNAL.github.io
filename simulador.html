@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de PLC · LAB AUTO · UNAL</title>
+  <meta name="description" content="Simulador educativo de PLC de LAB AUTO: programa en Ladder, GRAFCET o Texto Estructurado y mira el efecto en una animación 3D del proceso.">
+  <link rel="stylesheet" href="assets/css/simulador.css">
+</head>
+<body class="sim">
+<div class="ide" id="ide">
+  <header class="ide-titulo">
+    <a href="index.html" class="ide-volver" title="Volver al sitio de LAB AUTO">← LAB AUTO</a>
+    <span class="ide-nombre">Simulador de PLC <small>· vista inspirada en los entornos de programación Logix · uso educativo</small></span>
+    <a href="plc.html#practica" class="ide-ayuda">Cómo usarlo</a>
+  </header>
+
+  <nav class="ide-menu" aria-label="Menú">
+    <div class="menu-item"><button>Archivo</button>
+      <div class="menu-desp">
+        <button data-acc="exportar">Exportar programa…</button>
+        <label class="menu-arch">Importar programa…<input type="file" id="importar" accept=".txt,.st,.json,.l5x" hidden></label>
+        <button data-acc="restaurar">Restaurar el ejemplo original</button>
+      </div></div>
+    <div class="menu-item"><button>Ver</button>
+      <div class="menu-desp">
+        <button data-acc="ver-org">Organizador del controlador</button>
+        <button data-acc="ver-anim">Animación del proceso</button>
+        <button data-acc="ver-inf">Panel inferior</button>
+      </div></div>
+    <div class="menu-item"><button>Ayuda</button>
+      <div class="menu-desp">
+        <a href="plc.html#practica">Guía del simulador</a>
+        <a href="plc.html#ladder">Instrucciones de Ladder</a>
+        <a href="plc.html#st">Texto Estructurado</a>
+        <a href="plc.html#grafcet">GRAFCET</a>
+      </div></div>
+  </nav>
+
+  <div class="ide-barra" role="toolbar" aria-label="Controlador">
+    <div class="modo" id="modo" title="Modo del controlador">
+      <span class="modo-txt" id="modoTxt">Sin programa</span>
+      <span class="led" id="ledRun" title="RUN">RUN</span><span class="led" id="ledOk" title="OK">OK</span><span class="led" id="ledIO" title="I/O">I/O</span>
+    </div>
+    <button class="btn" id="btnDescargar" title="Compila y descarga el programa al controlador">⬇ Descargar</button>
+    <button class="btn" id="btnRun" disabled title="Pasa el controlador a RUN">▶ RUN</button>
+    <button class="btn" id="btnProg" disabled title="Pasa el controlador a PROGRAM: las salidas se apagan">■ PROGRAM</button>
+    <button class="btn" id="btnReiniciar" title="Devuelve el proceso a su estado inicial">↺ Reiniciar proceso</button>
+    <span class="sep"></span>
+    <div class="leng" role="tablist" aria-label="Lenguaje">
+      <button role="tab" data-l="LD" class="activo">Ladder</button>
+      <button role="tab" data-l="SFC">GRAFCET / SFC</button>
+      <button role="tab" data-l="ST">Texto Estructurado</button>
+    </div>
+    <span class="pendiente" id="pendiente" hidden>Cambios sin descargar</span>
+    <span class="sep"></span>
+    <label class="vel">Velocidad <select id="velocidad"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <button class="btn btn-anim" id="btnAnim" aria-pressed="true" title="Mostrar u ocultar la animación del proceso">◧ Ver animación</button>
+  </div>
+
+  <div class="ide-cuerpo">
+    <aside class="org" id="org" aria-label="Organizador del controlador">
+      <div class="org-cab"><span>Organizador del controlador</span><button class="org-plegar" id="orgPlegar" title="Plegar el organizador">«</button></div>
+      <div class="org-arbol">
+        <details open><summary>📁 Controller LAB_AUTO_Sim</summary>
+          <button class="org-hoja" data-ir="tags">🏷 Controller Tags</button>
+        </details>
+        <details open><summary>📁 Tasks</summary>
+          <details open class="sub"><summary>⏱ MainTask <small>(continua)</small></summary>
+            <details open class="sub"><summary>📂 MainProgram</summary>
+              <button class="org-hoja activo" data-ir="rutina" id="orgRutina">📄 MainRoutine <small id="orgLeng">(Ladder)</small></button>
+            </details>
+          </details>
+        </details>
+        <details open><summary>📁 Ejemplos</summary>
+          <div id="listaEjemplos"></div>
+        </details>
+        <details><summary>📁 I/O Configuration</summary>
+          <div class="org-io" id="orgIO"></div>
+        </details>
+      </div>
+    </aside>
+    <button class="org-abrir" id="orgAbrir" title="Desplegar el organizador del controlador" hidden>» <span>Organizador</span></button>
+
+    <main class="editor" id="editor">
+      <div class="ed-cab">
+        <span class="ed-titulo" id="edTitulo">MainProgram - MainRoutine</span>
+        <div class="ld-herr" id="ldHerr" role="toolbar" aria-label="Instrucciones de Ladder">
+          <button data-ins="XIC(?)" title="Examinar si está cerrado (contacto NA)">⊣ ⊢ XIC</button>
+          <button data-ins="XIO(?)" title="Examinar si está abierto (contacto NC)">⊣/⊢ XIO</button>
+          <button data-ins="OTE(?)" title="Energizar salida (bobina)">( ) OTE</button>
+          <button data-ins="OTL(?)" title="Enclavar salida">(L) OTL</button>
+          <button data-ins="OTU(?)" title="Desenclavar salida">(U) OTU</button>
+          <button data-ins="ONS(?)" title="Un solo disparo">ONS</button>
+          <button data-ins="TON(?,1000,0)" title="Temporizador a la conexión">TON</button>
+          <button data-ins="TOF(?,1000,0)" title="Temporizador a la desconexión">TOF</button>
+          <button data-ins="CTU(?,10,0)" title="Contador ascendente">CTU</button>
+          <button data-ins="RES(?)" title="Reiniciar temporizador o contador">RES</button>
+          <button data-ins="MOV(0,?)" title="Mover un valor">MOV</button>
+          <button data-ins="ADD(?,1,?)" title="Sumar">ADD</button>
+          <button data-ins="EQU(?,0)" title="Igual">EQU</button>
+          <button data-ins="GRT(?,0)" title="Mayor que">GRT</button>
+          <button data-ins="LES(?,0)" title="Menor que">LES</button>
+          <button data-ins="[XIC(?),XIC(?)]" title="Rama en paralelo">[ , ] Rama</button>
+          <span class="sep"></span>
+          <button data-rung="nuevo" title="Agregar un rung debajo del seleccionado">+ Rung</button>
+          <button data-rung="borrar" title="Borrar el rung seleccionado">✕ Rung</button>
+          <button data-rung="subir" title="Subir el rung">↑</button>
+          <button data-rung="bajar" title="Bajar el rung">↓</button>
+        </div>
+      </div>
+      <div class="ed-cuerpo" id="edCuerpo"></div>
+    </main>
+
+    <section class="anim" id="anim" aria-label="Animación del proceso">
+      <div class="anim-cab"><span id="animTitulo">Proceso</span><button class="anim-plegar" id="animPlegar" title="Ocultar la animación">»</button></div>
+      <div class="anim-vista" id="animVista"><div class="anim-falla" id="animFalla" hidden></div><div class="anim-ayuda">Arrastra para girar · rueda para acercar · clic derecho para desplazar</div></div>
+      <div class="anim-panel">
+        <div class="panel-op" id="panelOp" aria-label="Panel de operador"></div>
+        <details class="panel-cfg"><summary>Configurar la animación</summary><div id="panelCfg"></div></details>
+        <div class="panel-est" id="panelEst"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ide-inf" id="inf">
+    <div class="inf-tabs" role="tablist">
+      <button role="tab" data-t="tags" class="activo">Monitor de tags</button>
+      <button role="tab" data-t="errores">Errores <span class="cnt" id="cntErr" hidden>0</span></button>
+      <button role="tab" data-t="desc">Descripción del ejemplo</button>
+      <button class="inf-plegar" id="infPlegar" title="Plegar el panel inferior">▾</button>
+    </div>
+    <div class="inf-cuerpo">
+      <div data-p="tags"><table class="tabla-tags"><thead><tr><th>Nombre</th><th>Valor</th><th>Tipo</th><th>E/S</th><th>Descripción</th></tr></thead><tbody id="tbTags"></tbody></table></div>
+      <div data-p="errores" hidden><ul class="errores" id="listaErr"><li class="ok">Sin errores. Pulsa Descargar para compilar el programa.</li></ul></div>
+      <div data-p="desc" hidden><div class="desc" id="desc"></div></div>
+    </div>
+  </div>
+
+  <footer class="ide-estado"><span id="estModo">PROGRAM</span><span id="estEscan">Escaneo: 20 ms</span><span id="estCiclos">Ciclos: 0</span><span id="estTiempo">Tiempo: 00:00</span><span class="est-legal">Simulador educativo de LAB AUTO. No es software de Rockwell Automation ni de Siemens; los nombres de productos pertenecen a sus titulares.</span></footer>
+</div>
+
+<noscript><p style="padding:1rem">El simulador necesita JavaScript.</p></noscript>
+<script src="assets/vendor/three/three.min.js"></script>
+<script src="assets/js/sim/nucleo.js"></script>
+<script src="assets/js/sim/procesos.js"></script>
+<script src="assets/js/sim/ejemplos.js"></script>
+<script src="assets/js/sim/vistas.js"></script>
+<script src="assets/js/sim/escenas.js"></script>
+<script src="assets/js/sim/app.js"></script>
+</body>
+</html>
